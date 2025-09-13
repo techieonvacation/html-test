@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .form-container {
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .form-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        .form-title {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .required-field::after {
+            content: " *";
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, .25);
+        }
+
+        .btn-save {
+            background-color: #007bff;
+            border: none;
+            padding: 12px 30px;
+            font-weight: 500;
+            border-radius: 5px;
+        }
+
+        .btn-save:hover {
+            background-color: #0056b3;
+        }
+
+        .section-divider {
+            border-top: 1px solid #eee;
+            margin: 30px 0;
+        }
+
+        .section-title {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10 col-xl-8">
+                    <div class="form-card">
+                        <!-- Header Section -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <h1 class="h3 mb-0">Warehouse</h1>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-save text-white">
+                                    Save
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Form Title -->
+                        <div class="form-title">
+                            <h2 class="h4 mb-0">Create / Edit Warehouse</h2>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="section-title">Basic Information</div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label required-field">Warehouse Code</p>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light">
+                                            <span class="text-muted">WH</span>
+                                        </span>
+                                        <input type="text" class="form-control" value="WH001"
+                                            placeholder="Enter warehouse code">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label required-field">Name</p>
+                                    <input type="text" class="form-control" value="Central Warehouse"
+                                        placeholder="Enter warehouse name">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label required-field">Type</p>
+                                    <select class="form-select">
+                                        <option value="Internal" selected>Internal</option>
+                                        <option value="External">External</option>
+                                        <option value="Third Party">Third Party</option>
+                                        <option value="Virtual">Virtual</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Status</p>
+                                    <select class="form-select">
+                                        <option value="Active" selected>Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                        <option value="Maintenance">Under Maintenance</option>
+                                        <option value="Closed">Closed</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Business Name</p>
+                                    <input type="text" class="form-control" value="Global Supply Co."
+                                        placeholder="Enter business name">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Branch</p>
+                                    <input type="text" class="form-control" value="Main Branch"
+                                        placeholder="Enter branch name">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Label</p>
+                                    <input type="text" class="form-control" value="CWH"
+                                        placeholder="Enter warehouse label">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Priority Level</p>
+                                    <select class="form-select">
+                                        <option value="High">High</option>
+                                        <option value="Medium" selected>Medium</option>
+                                        <option value="Low">Low</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Legal Information Section -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Legal Information</div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label required-field">TIN</p>
+                                    <input type="text" class="form-control" value="TIN123456789"
+                                        placeholder="Enter TIN number">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label required-field">FSSAI Code</p>
+                                    <input type="text" class="form-control" value="FSSAI987654321"
+                                        placeholder="Enter FSSAI code">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">GST Number</p>
+                                    <input type="text" class="form-control" placeholder="Enter GST number">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">PAN Number</p>
+                                    <input type="text" class="form-control" placeholder="Enter PAN number">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Address Information Section -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Address Information</div>
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <div>
+                                    <p class="form-label">Address</p>
+                                    <textarea class="form-control" rows="3"
+                                        placeholder="Enter complete address">1234 Industrial Road, Metropolis, NY 10101</textarea>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">City</p>
+                                    <input type="text" class="form-control" placeholder="Enter city">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">State</p>
+                                    <input type="text" class="form-control" placeholder="Enter state">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Postal Code</p>
+                                    <input type="text" class="form-control" placeholder="Enter postal code">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Country</p>
+                                    <input type="text" class="form-control" placeholder="Enter country">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Information Section -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Contact Information</div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Primary Phone</p>
+                                    <input type="tel" class="form-control" placeholder="Enter primary phone number">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Secondary Phone</p>
+                                    <input type="tel" class="form-control" placeholder="Enter secondary phone number">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Email</p>
+                                    <input type="email" class="form-control" placeholder="Enter email address">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Website</p>
+                                    <input type="url" class="form-control" placeholder="Enter website URL">
+                                </div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <div>
+                                    <p class="form-label">Business Preference</p>
+                                    <input type="text" class="form-control" value="Priority handling"
+                                        placeholder="Enter business preferences">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Operational Information Section -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Operational Information</div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Warehouse Manager</p>
+                                    <input type="text" class="form-control" placeholder="Enter warehouse manager name">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Capacity (sq ft)</p>
+                                    <input type="number" class="form-control" placeholder="Enter warehouse capacity">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Operating Hours</p>
+                                    <input type="text" class="form-control" placeholder="e.g., 8:00 AM - 6:00 PM">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Timezone</p>
+                                    <select class="form-select">
+                                        <option value="">Select timezone</option>
+                                        <option value="UTC">UTC</option>
+                                        <option value="EST">Eastern Time</option>
+                                        <option value="PST">Pacific Time</option>
+                                        <option value="IST">Indian Standard Time</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Temperature Range</p>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" placeholder="Min">
+                                        <span class="input-group-text">°C</span>
+                                        <input type="number" class="form-control" placeholder="Max">
+                                        <span class="input-group-text">°C</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Humidity Range</p>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" placeholder="Min">
+                                        <span class="input-group-text">%</span>
+                                        <input type="number" class="form-control" placeholder="Max">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Storage Information Section -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Storage Information</div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Storage Type</p>
+                                    <select class="form-select">
+                                        <option value="">Select storage type</option>
+                                        <option value="Dry">Dry Storage</option>
+                                        <option value="Cold">Cold Storage</option>
+                                        <option value="Frozen">Frozen Storage</option>
+                                        <option value="Hazardous">Hazardous Materials</option>
+                                        <option value="Mixed">Mixed Storage</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Security Level</p>
+                                    <select class="form-select">
+                                        <option value="Basic">Basic</option>
+                                        <option value="Standard" selected>Standard</option>
+                                        <option value="High">High</option>
+                                        <option value="Maximum">Maximum</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Loading Docks</p>
+                                    <input type="number" class="form-control" placeholder="Number of loading docks">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <p class="form-label">Parking Spaces</p>
+                                    <input type="number" class="form-control" placeholder="Number of parking spaces">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information Section -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Additional Information</div>
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <div>
+                                    <p class="form-label">Special Instructions</p>
+                                    <textarea class="form-control" rows="3"
+                                        placeholder="Enter any special instructions or notes"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <div>
+                                    <p class="form-label">Certifications</p>
+                                    <textarea class="form-control" rows="2"
+                                        placeholder="Enter certifications (ISO, FDA, etc.)"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="section-divider"></div>
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-outline-secondary">
+                                Cancel
+                            </button>
+                            <button type="button" class="btn btn-save text-white">
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

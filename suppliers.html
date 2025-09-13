@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suppliers - Point Of Sale</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .main-container {
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header-title {
+            color: #495057;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-subtitle {
+            color: #6c757d;
+            font-size: 1rem;
+        }
+
+        .tabs-container {
+            background: white;
+            border-radius: 8px;
+            padding: 0.25rem;
+            margin: 0 auto 2rem;
+            max-width: fit-content;
+            border: 1px solid #dee2e6;
+        }
+
+        .custom-nav {
+            display: flex;
+            background: transparent;
+            border: none;
+            gap: 0.5rem;
+        }
+
+        .custom-nav-item {
+            flex: 1;
+        }
+
+        .custom-nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1rem;
+            border: none;
+            background: transparent;
+            color: #6c757d;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-radius: 6px;
+        }
+
+        .custom-nav-link:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .custom-nav-link.active {
+            background: #007bff;
+            color: white;
+        }
+
+        .custom-nav-link i {
+            margin-right: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .tab-content {
+            background: white;
+            border-radius: 8px;
+            min-height: 600px;
+            border: 1px solid #dee2e6;
+        }
+
+        .form-card {
+            padding: 2rem;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .form-title {
+            color: #495057;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .btn-save {
+            background: #007bff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .btn-save:hover {
+            background: #0056b3;
+        }
+
+        .section-title {
+            color: #495057;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #007bff;
+        }
+
+        .section-divider {
+            border: none;
+            height: 1px;
+            background: #dee2e6;
+            margin: 2rem 0;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .required-field::after {
+            content: " *";
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        .checkbox-group {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 1rem;
+        }
+
+        .form-check-label {
+            font-weight: 500;
+            color: #495057;
+            margin-left: 0.5rem;
+        }
+
+        .input-group-text {
+            background: #e9ecef;
+            border: 1px solid #ced4da;
+            color: #495057;
+        }
+
+        .btn-outline-secondary {
+            border: 1px solid #6c757d;
+            color: #6c757d;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+        }
+
+        .btn-outline-secondary:hover {
+            background: #6c757d;
+            color: white;
+        }
+
+        .coming-soon-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .coming-soon-icon {
+            font-size: 3rem;
+            color: #6c757d;
+            margin-bottom: 1rem;
+        }
+
+        .coming-soon-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        .coming-soon-subtitle {
+            font-size: 1rem;
+            color: #6c757d;
+            max-width: 400px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem 0;
+            }
+
+            .header-title {
+                font-size: 1.5rem;
+            }
+
+            .tabs-container {
+                margin: 0 1rem 1rem;
+            }
+
+            .custom-nav-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.85rem;
+            }
+
+            .form-card {
+                padding: 1rem;
+            }
+
+            .form-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .form-title {
+                font-size: 1.25rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .custom-nav {
+                flex-direction: column;
+            }
+
+            .custom-nav-link {
+                border-radius: 0;
+                border-bottom: 1px solid #dee2e6;
+            }
+
+            .custom-nav-link:last-child {
+                border-bottom: none;
+            }
+
+            .custom-nav-link.active {
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Navigation Tabs -->
+        <div class="tabs-container">
+            <nav class="custom-nav" id="mainTabs" role="tablist">
+                <div class="custom-nav-item" role="presentation">
+                    <button class="custom-nav-link" id="warehouses-tab" data-bs-toggle="tab"
+                        data-bs-target="#warehouses" type="button" role="tab" aria-controls="warehouses"
+                        aria-selected="false">
+                        <i class="bi bi-building"></i>
+                        Warehouses
+                    </button>
+                </div>
+                <div class="custom-nav-item" role="presentation">
+                    <button class="custom-nav-link active" id="suppliers-tab" data-bs-toggle="tab"
+                        data-bs-target="#suppliers" type="button" role="tab" aria-controls="suppliers"
+                        aria-selected="true">
+                        <i class="bi bi-people"></i>
+                        Suppliers
+                    </button>
+                </div>
+                <div class="custom-nav-item" role="presentation">
+                    <button class="custom-nav-link" id="items-tab" data-bs-toggle="tab" data-bs-target="#items"
+                        type="button" role="tab" aria-controls="items" aria-selected="false">
+                        <i class="bi bi-box"></i>
+                        Items
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Content Container -->
+        <div class="content-container">
+            <!-- Tab Content -->
+            <div class="tab-content" id="mainTabsContent">
+
+                <!-- Warehouses Tab -->
+                <div class="tab-pane fade" id="warehouses" role="tabpanel" aria-labelledby="warehouses-tab">
+                    <div class="coming-soon-container">
+                        <div class="coming-soon-icon">🏢</div>
+                        <h2 class="coming-soon-title">Warehouses Management</h2>
+                        <p class="coming-soon-subtitle">
+                            Coming Soon!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Suppliers Tab (Active) -->
+                <div class="tab-pane fade show active" id="suppliers" role="tabpanel" aria-labelledby="suppliers-tab">
+                    <div class="form-card">
+                        <!-- Header Section -->
+                        <div class="form-header">
+                            <h1 class="form-title">Create / Edit Supplier</h1>
+                            <button type="button" class="btn btn-save">
+                                <i class="bi bi-save me-2"></i>Save
+                            </button>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="section-title">Basic Information</div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label required-field">Supplier Code</label>
+                                    <input type="text" class="form-control" value="SUP001"
+                                        placeholder="Enter supplier code">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label required-field">Name</label>
+                                    <input type="text" class="form-control" value="Alpha Supplies Ltd."
+                                        placeholder="Enter supplier name">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label required-field">Type</label>
+                                    <select class="form-select">
+                                        <option value="">Select Type</option>
+                                        <option value="Manufacturer">Manufacturer</option>
+                                        <option value="Distributor">Distributor</option>
+                                        <option value="Wholesaler">Wholesaler</option>
+                                        <option value="Retailer">Retailer</option>
+                                        <option value="Service Provider">Service Provider</option>
+                                        <option value="Local Vendor">Local Vendor</option>
+                                        <option value="International">International</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Managed By Warehouse</label>
+                                    <select class="form-select">
+                                        <option value="">Select Managed By Warehouse</option>
+                                        <option value="WH001">Central Warehouse</option>
+                                        <option value="WH002">Regional Warehouse</option>
+                                        <option value="WH003">Distribution Center</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Credit Days</label>
+                                    <input type="number" class="form-control" value="30"
+                                        placeholder="Enter credit days">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Status</label>
+                                    <select class="form-select">
+                                        <option value="Active" selected>Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                        <option value="Suspended">Suspended</option>
+                                        <option value="On Hold">On Hold</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Legal Information Section -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Legal Information</div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label required-field">TIN</label>
+                                    <input type="text" class="form-control" value="TIN123456789"
+                                        placeholder="Enter TIN number">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label required-field">FSSAI Code</label>
+                                    <input type="text" class="form-control" value="FSSAI987654321"
+                                        placeholder="Enter FSSAI code">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label required-field">GST Number</label>
+                                    <input type="text" class="form-control" value="GSTIN27AAAPL1234C1ZV"
+                                        placeholder="Enter GST number">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">GST Registration Date</label>
+                                    <input type="date" class="form-control" placeholder="dd-mm-yyyy">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">PAN Number</label>
+                                    <input type="text" class="form-control" placeholder="Enter PAN number">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">CIN Number</label>
+                                    <input type="text" class="form-control" placeholder="Enter CIN number">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Address Information Section -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Address Information</div>
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <div>
+                                    <label class="form-label">Address</label>
+                                    <textarea class="form-control" rows="3"
+                                        placeholder="Enter complete address">123 Commerce St, Springfield, IL</textarea>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">City</label>
+                                    <input type="text" class="form-control" placeholder="Enter city">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">State</label>
+                                    <input type="text" class="form-control" placeholder="Enter state">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Postal Code</label>
+                                    <input type="text" class="form-control" placeholder="Enter postal code">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Country</label>
+                                    <input type="text" class="form-control" placeholder="Enter country">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Information Section -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Contact Information</div>
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <div>
+                                    <label class="form-label">Contact Info</label>
+                                    <textarea class="form-control" rows="3"
+                                        placeholder="Enter contact information">John Doe, +1-555-123-4567, john.doe@alpha.com</textarea>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Primary Contact Person</label>
+                                    <input type="text" class="form-control" placeholder="Enter primary contact person">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Designation</label>
+                                    <input type="text" class="form-control" placeholder="Enter designation">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Primary Phone</label>
+                                    <input type="tel" class="form-control" placeholder="Enter primary phone number">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" placeholder="Enter email address">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Business Information Section -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Business Information</div>
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <div>
+                                    <label class="form-label">Business Preference</label>
+                                    <textarea class="form-control" rows="2"
+                                        placeholder="Enter business preferences">Timely deliveries prioritized</textarea>
+                                </div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <div>
+                                    <label class="form-label">Terms</label>
+                                    <textarea class="form-control" rows="2"
+                                        placeholder="Enter terms and conditions">Payment due within 30 days after receipt of invoice.</textarea>
+                                </div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <div>
+                                    <label class="form-label">Remarks</label>
+                                    <textarea class="form-control" rows="2"
+                                        placeholder="Enter remarks">Preferred supplier for electronics components.</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Purchase Order & Invoice Settings -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Purchase Order & Invoice Settings</div>
+                        <div class="checkbox-group mb-3">
+                            <div class="row">
+                                <div class="col-12 col-md-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="duplicateInvoice">
+                                        <label class="form-check-label" for="duplicateInvoice">
+                                            Allow Duplicate Invoice Numbers
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="poApproval" checked>
+                                        <label class="form-check-label" for="poApproval">
+                                            PO Approval Required
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="grnAttachments" checked>
+                                        <label class="form-check-label" for="grnAttachments">
+                                            GRN Attachments Required
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="priceNegotiable">
+                                        <label class="form-check-label" for="priceNegotiable">
+                                            Is Price Negotiable
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="ignoreInvoiceReq">
+                                        <label class="form-check-label" for="ignoreInvoiceReq">
+                                            Ignore Invoice Number Requirement (for PO)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bank Details Section -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Bank Details</div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Bank Account Number</label>
+                                    <input type="text" class="form-control" value="1234567890"
+                                        placeholder="Enter bank account number">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Bank Name</label>
+                                    <input type="text" class="form-control" value="First National Bank"
+                                        placeholder="Enter bank name">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">IFSC Code</label>
+                                    <input type="text" class="form-control" value="FNB0001234"
+                                        placeholder="Enter IFSC code">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Bank Branch</label>
+                                    <input type="text" class="form-control" value="Springfield Main"
+                                        placeholder="Enter bank branch">
+                                </div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <div>
+                                    <label class="form-label">Bank Address</label>
+                                    <textarea class="form-control" rows="2"
+                                        placeholder="Enter bank address">123 Bank St, Springfield, IL</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information Section -->
+                        <div class="section-divider"></div>
+                        <div class="section-title">Additional Information</div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Payment Terms</label>
+                                    <select class="form-select">
+                                        <option value="">Select Payment Terms</option>
+                                        <option value="Net 15">Net 15</option>
+                                        <option value="Net 30" selected>Net 30</option>
+                                        <option value="Net 45">Net 45</option>
+                                        <option value="Net 60">Net 60</option>
+                                        <option value="COD">Cash on Delivery</option>
+                                        <option value="Advance">Advance Payment</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Currency</label>
+                                    <select class="form-select">
+                                        <option value="USD" selected>USD - US Dollar</option>
+                                        <option value="EUR">EUR - Euro</option>
+                                        <option value="GBP">GBP - British Pound</option>
+                                        <option value="INR">INR - Indian Rupee</option>
+                                        <option value="JPY">JPY - Japanese Yen</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Minimum Order Amount</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <input type="number" class="form-control"
+                                            placeholder="Enter minimum order amount">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Lead Time (Days)</label>
+                                    <input type="number" class="form-control" placeholder="Enter lead time in days">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Supplier Rating</label>
+                                    <select class="form-select">
+                                        <option value="">Select Rating</option>
+                                        <option value="5">5 Stars - Excellent</option>
+                                        <option value="4">4 Stars - Very Good</option>
+                                        <option value="3" selected>3 Stars - Good</option>
+                                        <option value="2">2 Stars - Average</option>
+                                        <option value="1">1 Star - Poor</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div>
+                                    <label class="form-label">Category</label>
+                                    <select class="form-select">
+                                        <option value="">Select Category</option>
+                                        <option value="Electronics">Electronics</option>
+                                        <option value="Clothing">Clothing</option>
+                                        <option value="Food & Beverage">Food & Beverage</option>
+                                        <option value="Pharmaceutical">Pharmaceutical</option>
+                                        <option value="Automotive">Automotive</option>
+                                        <option value="Industrial">Industrial</option>
+                                        <option value="Office Supplies">Office Supplies</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <div>
+                                    <label class="form-label">Special Instructions</label>
+                                    <textarea class="form-control" rows="3"
+                                        placeholder="Enter any special instructions or notes"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="section-divider"></div>
+                        <div class="d-flex justify-content-end gap-3">
+                            <button type="button" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-lg me-2"></i>Cancel
+                            </button>
+                            <button type="button" class="btn btn-save">
+                                <i class="bi bi-save me-2"></i>Save
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Items Tab -->
+                <div class="tab-pane fade" id="items" role="tabpanel" aria-labelledby="items-tab">
+                    <div class="coming-soon-container">
+                        <div class="coming-soon-icon">
+                            <i class="bi bi-box"></i>
+                        </div>
+                        <h2 class="coming-soon-title">Items Management</h2>
+                        <p class="coming-soon-subtitle">
+                            Coming Soon! This feature will allow you to manage your inventory items efficiently.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Warehouses Tab -->
+                <div class="tab-pane fade" id="warehouses" role="tabpanel" aria-labelledby="warehouses-tab">
+                    <div class="coming-soon-container">
+                        <div class="coming-soon-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <h2 class="coming-soon-title">Warehouses Management</h2>
+                        <p class="coming-soon-subtitle">
+                            Coming Soon! This feature will help you manage multiple warehouse locations and their
+                            inventory.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+        // Initialize Bootstrap tabs and basic functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tab switching functionality is handled by Bootstrap 5 automatically
+            const tabButtons = document.querySelectorAll('[data-bs-toggle="tab"]');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // Remove active class from all tabs
+                    document.querySelectorAll('.custom-nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                });
+            });
+
+            // Save button functionality
+            const saveButtons = document.querySelectorAll('.btn-save');
+            saveButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // Add loading state
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="bi bi-arrow-clockwise me-2"></i>Saving...';
+                    this.disabled = true;
+
+                    // Simulate save operation
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="bi bi-check me-2"></i>Saved!';
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                            this.disabled = false;
+                        }, 1500);
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

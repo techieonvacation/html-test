@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Item - Inventory Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .main-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+            padding: 30px;
+        }
+
+        .form-header {
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-title {
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1.75rem;
+            margin: 0;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .section-title {
+            color: #495057;
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            padding: 12px 12px 12px 30px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .form-check-input:checked {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+
+        .icon-wrapper {
+            position: relative;
+        }
+
+        .icon-wrapper i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            z-index: 10;
+        }
+
+        .icon-wrapper .form-control {
+            padding-left: 40px;
+        }
+
+        .info-text {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .alert-info {
+            background-color: #e7f3ff;
+            border: 1px solid #b8daff;
+            color: #004085;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                margin: 10px;
+                padding: 20px;
+            }
+
+            .form-title {
+                font-size: 1.5rem;
+            }
+
+            .save-btn {
+                width: 100%;
+                margin-top: 20px;
+            }
+
+            .d-flex.justify-content-between {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="main-container">
+            <!-- Form Header -->
+            <div class="form-header">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    <h1 class="form-title">
+                        <i class="bi bi-plus-circle me-2"></i>Add Item
+                    </h1>
+                    <button type="button" class="btn btn-primary save-btn">
+                        <i class="bi bi-check-lg me-2"></i>Save
+                    </button>
+                </div>
+            </div>
+
+            <form>
+                <!-- Item Details Section -->
+                <div class="mb-5">
+                    <h3 class="section-title">
+                        <i class="bi bi-info-circle me-2"></i>Item Details
+                    </h3>
+
+                    <div class="row">
+                        <!-- SKU -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="sku" class="form-label">
+                                SKU <span class="required">*</span>
+                            </label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-tag"></i>
+                                <input type="text" class="form-control" id="sku" value="SKU12345" required>
+                            </div>
+                            <div class="info-text">Unique product identifier</div>
+                        </div>
+
+                        <!-- Name -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="name" class="form-label">
+                                Name <span class="required">*</span>
+                            </label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-box"></i>
+                                <input type="text" class="form-control" id="name" value="Organic Apple Juice" required>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="col-12 mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" rows="3"
+                                placeholder="Enter product description">Freshly squeezed organic apple juice with no added sugar.</textarea>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="category" class="form-label">Category</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-grid-3x3-gap"></i>
+                                <select class="form-select" id="category">
+                                    <option selected>Select Category</option>
+                                    <option value="beverages">Beverages</option>
+                                    <option value="food">Food</option>
+                                    <option value="health">Health & Wellness</option>
+                                    <option value="household">Household</option>
+                                    <option value="personal-care">Personal Care</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="clothing">Clothing</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Brand -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="brand" class="form-label">Brand</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-building"></i>
+                                <input type="text" class="form-control" id="brand" value="Nature's Best">
+                            </div>
+                        </div>
+
+                        <!-- Barcode -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="barcode" class="form-label">Barcode</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-upc-scan"></i>
+                                <input type="text" class="form-control" id="barcode" value="0123456789012">
+                            </div>
+                            <div class="info-text">Product barcode for scanning</div>
+                        </div>
+
+                        <!-- Measuring Unit -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="measuringUnit" class="form-label">Measuring Unit</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-rulers"></i>
+                                <select class="form-select" id="measuringUnit">
+                                    <option value="bottle" selected>Bottle</option>
+                                    <option value="piece">Piece</option>
+                                    <option value="kg">Kilogram</option>
+                                    <option value="g">Gram</option>
+                                    <option value="l">Liter</option>
+                                    <option value="ml">Milliliter</option>
+                                    <option value="box">Box</option>
+                                    <option value="pack">Pack</option>
+                                    <option value="carton">Carton</option>
+                                    <option value="dozen">Dozen</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Actual Unit -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="actualUnit" class="form-label">Actual Unit</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-123"></i>
+                                <input type="text" class="form-control" id="actualUnit" value="500ml">
+                            </div>
+                            <div class="info-text">Specific unit measurement</div>
+                        </div>
+
+                        <!-- Perishable -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <div class="form-check mt-4">
+                                <input class="form-check-input" type="checkbox" id="perishable" checked>
+                                <label class="form-check-label" for="perishable">
+                                    <i class="bi bi-clock me-1"></i>Perishable Item
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Shelf Life -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="shelfLife" class="form-label">Shelf Life (days)</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-calendar-event"></i>
+                                <input type="number" class="form-control" id="shelfLife" value="180" min="1">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing & Cost Section -->
+                <div class="mb-5">
+                    <h3 class="section-title">
+                        <i class="bi bi-currency-dollar me-2"></i>Pricing & Cost
+                    </h3>
+
+                    <div class="row">
+                        <!-- Purchase Price -->
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <label for="purchasePrice" class="form-label">Purchase Price</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-arrow-down-circle"></i>
+                                <input type="number" class="form-control" id="purchasePrice" step="0.01" min="0"
+                                    placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <!-- Selling Price -->
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <label for="sellingPrice" class="form-label">Selling Price</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-arrow-up-circle"></i>
+                                <input type="number" class="form-control" id="sellingPrice" step="0.01" min="0"
+                                    placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <!-- Margin -->
+                        <div class="col-lg-4 col-md-12 mb-3">
+                            <label for="margin" class="form-label">Margin (%)</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-percent"></i>
+                                <input type="number" class="form-control" id="margin" step="0.01" min="0" max="100"
+                                    placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <!-- Tax Rate -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="taxRate" class="form-label">Tax Rate (%)</label>
+                            <select class="form-select" id="taxRate">
+                                <option value="0">No Tax</option>
+                                <option value="5">5%</option>
+                                <option value="10">10%</option>
+                                <option value="15">15%</option>
+                                <option value="20">20%</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+
+                        <!-- Discount -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="discount" class="form-label">Default Discount (%)</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-tag-fill"></i>
+                                <input type="number" class="form-control" id="discount" step="0.01" min="0" max="100"
+                                    placeholder="0.00">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Management Section -->
+                <div class="mb-5">
+                    <h3 class="section-title">
+                        <i class="bi bi-boxes me-2"></i>Inventory Management
+                    </h3>
+
+                    <div class="row">
+                        <!-- Current Stock -->
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <label for="currentStock" class="form-label">Current Stock</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-box-seam"></i>
+                                <input type="number" class="form-control" id="currentStock" min="0" placeholder="0">
+                            </div>
+                        </div>
+
+                        <!-- Minimum Stock -->
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <label for="minStock" class="form-label">Minimum Stock Level</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                <input type="number" class="form-control" id="minStock" min="0" placeholder="0">
+                            </div>
+                        </div>
+
+                        <!-- Maximum Stock -->
+                        <div class="col-lg-4 col-md-12 mb-3">
+                            <label for="maxStock" class="form-label">Maximum Stock Level</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-check-circle"></i>
+                                <input type="number" class="form-control" id="maxStock" min="0" placeholder="0">
+                            </div>
+                        </div>
+
+                        <!-- Reorder Point -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="reorderPoint" class="form-label">Reorder Point</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-arrow-repeat"></i>
+                                <input type="number" class="form-control" id="reorderPoint" min="0" placeholder="0">
+                            </div>
+                            <div class="info-text">Stock level to trigger reorder</div>
+                        </div>
+
+                        <!-- Reorder Quantity -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="reorderQuantity" class="form-label">Reorder Quantity</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-plus-square"></i>
+                                <input type="number" class="form-control" id="reorderQuantity" min="1" placeholder="0">
+                            </div>
+                        </div>
+
+                        <!-- Warehouse Location -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="warehouseLocation" class="form-label">Warehouse Location</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-geo-alt"></i>
+                                <select class="form-select" id="warehouseLocation">
+                                    <option selected>Select Warehouse</option>
+                                    <option value="main">Main Warehouse</option>
+                                    <option value="branch1">Branch Warehouse 1</option>
+                                    <option value="branch2">Branch Warehouse 2</option>
+                                    <option value="cold-storage">Cold Storage</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Storage Type -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="storageType" class="form-label">Storage Type</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-thermometer"></i>
+                                <select class="form-select" id="storageType">
+                                    <option value="room-temperature">Room Temperature</option>
+                                    <option value="refrigerated">Refrigerated</option>
+                                    <option value="frozen">Frozen</option>
+                                    <option value="dry-storage">Dry Storage</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supplier Information Section -->
+                <div class="mb-5">
+                    <h3 class="section-title">
+                        <i class="bi bi-truck me-2"></i>Supplier Information
+                    </h3>
+
+                    <div class="row">
+                        <!-- Primary Supplier -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="primarySupplier" class="form-label">Primary Supplier</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-person-badge"></i>
+                                <select class="form-select" id="primarySupplier">
+                                    <option selected>Select Supplier</option>
+                                    <option value="supplier1">ABC Distributors</option>
+                                    <option value="supplier2">XYZ Foods Ltd</option>
+                                    <option value="supplier3">Global Supplies Inc</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Supplier SKU -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="supplierSku" class="form-label">Supplier SKU</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-tag"></i>
+                                <input type="text" class="form-control" id="supplierSku"
+                                    placeholder="Supplier's product code">
+                            </div>
+                        </div>
+
+                        <!-- Lead Time -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="leadTime" class="form-label">Lead Time (days)</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-clock-history"></i>
+                                <input type="number" class="form-control" id="leadTime" min="0" placeholder="0">
+                            </div>
+                        </div>
+
+                        <!-- Minimum Order Quantity -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="minOrderQty" class="form-label">Minimum Order Quantity</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-cart-plus"></i>
+                                <input type="number" class="form-control" id="minOrderQty" min="1" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information Section -->
+                <div class="mb-5">
+                    <h3 class="section-title">
+                        <i class="bi bi-info-square me-2"></i>Additional Information
+                    </h3>
+
+                    <div class="row">
+                        <!-- Weight -->
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <label for="weight" class="form-label">Weight (kg)</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-speedometer"></i>
+                                <input type="number" class="form-control" id="weight" step="0.01" min="0"
+                                    placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <!-- Dimensions -->
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <label for="dimensions" class="form-label">Dimensions (L×W×H cm)</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-aspect-ratio"></i>
+                                <input type="text" class="form-control" id="dimensions" placeholder="e.g., 10×5×15">
+                            </div>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="col-lg-4 col-md-12 mb-3">
+                            <label for="status" class="form-label">Status</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-toggle-on"></i>
+                                <select class="form-select" id="status">
+                                    <option value="active" selected>Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="discontinued">Discontinued</option>
+                                    <option value="out-of-stock">Out of Stock</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="tags" class="form-label">Tags</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-tags"></i>
+                                <input type="text" class="form-control" id="tags"
+                                    placeholder="e.g., organic, premium, seasonal">
+                            </div>
+                            <div class="info-text">Separate tags with commas</div>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="notes" class="form-label">Internal Notes</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-sticky"></i>
+                                <textarea class="form-control" id="notes" rows="3"
+                                    placeholder="Internal notes or comments"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Upload Section -->
+                <div class="mb-4">
+                    <h3 class="section-title">
+                        <i class="bi bi-image me-2"></i>Product Images
+                    </h3>
+
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <span>Upload product images to help with identification and sales. Supported formats:
+                                    JPG, PNG, GIF (Max 5MB each)</span>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="primaryImage" class="form-label">Primary Image</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-camera"></i>
+                                <input type="file" class="form-control" id="primaryImage" accept="image/*">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-12 mb-3">
+                            <label for="additionalImages" class="form-label">Additional Images</label>
+                            <div class="icon-wrapper">
+                                <i class="bi bi-images"></i>
+                                <input type="file" class="form-control" id="additionalImages" accept="image/*" multiple>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="d-flex justify-content-between flex-wrap gap-3 mt-4 pt-4 border-top">
+                    <button type="button" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Cancel
+                    </button>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-primary">
+                            <i class="bi bi-eye me-2"></i>Preview
+                        </button>
+                        <button type="button" class="btn btn-success">
+                            <i class="bi bi-check-lg me-2"></i>Save & Continue
+                        </button>
+                        <button type="submit" class="btn btn-primary save-btn">
+                            <i class="bi bi-check-lg me-2"></i>Save Item
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Auto-calculate margin when purchase and selling prices change
+        document.getElementById('purchasePrice').addEventListener('input', calculateMargin);
+        document.getElementById('sellingPrice').addEventListener('input', calculateMargin);
+
+        function calculateMargin() {
+            const purchasePrice = parseFloat(document.getElementById('purchasePrice').value) || 0;
+            const sellingPrice = parseFloat(document.getElementById('sellingPrice').value) || 0;
+
+            if (purchasePrice > 0 && sellingPrice > 0) {
+                const margin = ((sellingPrice - purchasePrice) / purchasePrice) * 100;
+                document.getElementById('margin').value = margin.toFixed(2);
+            }
+        }
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const sku = document.getElementById('sku').value.trim();
+            const name = document.getElementById('name').value.trim();
+
+            if (!sku || !name) {
+                alert('Please fill in all required fields (marked with *)');
+                return;
+            }
+
+            // Here you would typically send the data to your server
+            alert('Item saved successfully!');
+        });
+
+        // Auto-format dimensions input
+        document.getElementById('dimensions').addEventListener('input', function (e) {
+            let value = e.target.value.replace(/[^\d×x]/g, '');
+            e.target.value = value;
+        });
+    </script>
+</body>
+
+</html>

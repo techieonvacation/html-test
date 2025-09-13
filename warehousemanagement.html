@@ -1,0 +1,3054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Management - Point Of Sale</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+            color: #2c3e50 !important;
+        }
+
+        .nav-link.active {
+            border-bottom: 3px solid #007bff;
+            color: #007bff !important;
+        }
+
+        .search-section {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .table-responsive {
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+            border-top: none;
+        }
+
+        .btn-action {
+            padding: 5px 8px;
+            margin: 0 2px;
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+        }
+
+        .warehouse-code {
+            font-family: monospace;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        @media (max-width: 768px) {
+            .search-section .row>div {
+                margin-bottom: 10px;
+            }
+
+            .table-responsive {
+                font-size: 0.875rem;
+            }
+
+            .btn-action {
+                padding: 3px 6px;
+                font-size: 0.75rem;
+            }
+
+            .d-none-mobile {
+                display: none !important;
+            }
+
+            .search-section {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .section-title {
+                font-size: 1rem;
+                margin-bottom: 10px;
+            }
+
+            .form-label {
+                font-size: 0.875rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .form-check-label {
+                font-size: 0.8rem;
+                line-height: 1.2;
+            }
+
+            .form-control,
+            .form-select {
+                font-size: 0.875rem;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .btn {
+                font-size: 0.875rem;
+                padding: 0.5rem 1rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.1rem;
+            }
+
+            .nav-link {
+                font-size: 0.875rem;
+                padding: 0.5rem 0.75rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .search-section {
+                padding: 10px;
+                margin-bottom: 10px;
+            }
+
+            .form-check {
+                margin-bottom: 0.25rem;
+            }
+
+            .form-check-label {
+                font-size: 0.75rem;
+            }
+
+            .d-flex .form-control {
+                margin-bottom: 0.25rem;
+            }
+
+            .btn {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .section-title {
+                font-size: 0.9rem;
+            }
+
+            .form-label {
+                font-size: 0.8rem;
+            }
+
+            .table-responsive {
+                font-size: 0.75rem;
+            }
+
+            .btn-action {
+                padding: 2px 4px;
+                font-size: 0.7rem;
+            }
+
+            .warehouse-code {
+                font-size: 0.8rem;
+            }
+
+            .status-badge {
+                font-size: 0.65rem;
+            }
+
+            .container-fluid {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-nav {
+                flex-direction: column;
+            }
+
+            .nav-item {
+                margin-bottom: 0.25rem;
+            }
+
+            .search-section .row>div {
+                margin-bottom: 8px;
+            }
+
+            .form-check {
+                margin-bottom: 0.2rem;
+            }
+
+            .btn-group-vertical .btn {
+                margin-bottom: 0.25rem;
+            }
+
+            .d-flex {
+                flex-direction: column;
+            }
+
+            .d-flex .btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        .section-title {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        .form-range {
+            background-color: #e9ecef;
+        }
+
+        .form-range::-webkit-slider-thumb {
+            background-color: #007bff;
+        }
+
+        .form-range::-moz-range-thumb {
+            background-color: #007bff;
+        }
+
+        .form-check-input:checked {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .form-check-input[type="radio"]:checked {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        .form-range:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        .form-check-label {
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        .search-section .row>div {
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 576px) {
+            .search-section {
+                padding: 15px;
+            }
+
+            .form-check {
+                margin-bottom: 0.5rem;
+            }
+
+            .form-check-label {
+                font-size: 0.8rem;
+            }
+
+            .d-flex .form-control {
+                margin-bottom: 0.5rem;
+            }
+
+            .btn {
+                font-size: 0.875rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        .file-input-info {
+            font-size: 0.75rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+        }
+
+        .range-value {
+            text-align: center;
+            font-weight: bold;
+            color: #007bff;
+            margin-top: 0.5rem;
+        }
+
+        .form-check-input:focus {
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        .search-section {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Professional Enhancements */
+        .search-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 1px solid #dee2e6;
+        }
+
+        .form-check-input:checked {
+            background-color: #007bff;
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        .form-check-input[type="radio"]:checked {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-outline-secondary {
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-secondary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-range::-webkit-slider-track {
+            background: linear-gradient(90deg, #e9ecef 0%, #007bff 100%);
+        }
+
+        .form-range::-moz-range-track {
+            background: linear-gradient(90deg, #e9ecef 0%, #007bff 100%);
+        }
+
+        .table th {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .table tbody tr:hover {
+            background-color: rgba(0, 123, 255, 0.05);
+            transition: background-color 0.2s ease;
+        }
+
+        .badge {
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .pagination .page-link {
+            color: #007bff;
+            border-color: #dee2e6;
+            transition: all 0.3s ease;
+        }
+
+        .pagination .page-link:hover {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: white;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        /* Card-like sections */
+        .search-section {
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-responsive {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form group styling */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive grid improvements */
+        .row {
+            margin-left: -0.5rem;
+            margin-right: -0.5rem;
+        }
+
+        .row>* {
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+        }
+
+        /* Loading states */
+        .btn.loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .btn.loading::after {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 50%;
+            left: 50%;
+            margin-left: -8px;
+            margin-top: -8px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Advanced form styling */
+        .form-control.is-valid {
+            border-color: #28a745;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2328a745' d='m2.3 6.73.98-.98-.98-.98-.98.98.98.98z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right calc(0.375em + 0.1875rem) center;
+            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+        }
+
+        .form-control.is-invalid {
+            border-color: #dc3545;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath d='m5.8 4.6 1.4 1.4 1.4-1.4-1.4-1.4-1.4 1.4z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right calc(0.375em + 0.1875rem) center;
+            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+        }
+
+        /* File upload styling */
+        .form-control[type="file"] {
+            padding: 0.5rem;
+        }
+
+        .form-control[type="file"]::-webkit-file-upload-button {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            margin-right: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-control[type="file"]::-webkit-file-upload-button:hover {
+            background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+        }
+
+        /* Range slider enhancements */
+        .form-range {
+            height: 8px;
+            background: linear-gradient(90deg, #e9ecef 0%, #007bff 100%);
+            border-radius: 4px;
+        }
+
+        .form-range::-webkit-slider-thumb {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-range::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+        }
+
+        /* Warehouse Card Styles */
+        .warehouse-card {
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .warehouse-card:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .warehouse-card .card-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 1px solid #dee2e6;
+            border-radius: 12px 12px 0 0 !important;
+            padding: 0.75rem 1rem;
+        }
+
+        .warehouse-card .card-body {
+            padding: 1rem;
+        }
+
+        .warehouse-card .card-title {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .warehouse-card .text-muted {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .warehouse-card .badge {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+        }
+
+        /* Enhanced Table Styles */
+        .table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 2px solid #dee2e6;
+            font-weight: 600;
+            color: #495057;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            padding: 1rem 0.75rem;
+        }
+
+        .table td {
+            padding: 0.75rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .table tbody tr:hover td {
+            background-color: transparent;
+        }
+
+        /* Responsive Table Enhancements */
+        .table-sm th,
+        .table-sm td {
+            padding: 0.5rem 0.4rem;
+            font-size: 0.875rem;
+        }
+
+        .text-truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Mobile Table Optimizations */
+        @media (max-width: 991.98px) {
+            .table-responsive {
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            .table th,
+            .table td {
+                padding: 0.5rem 0.4rem;
+                font-size: 0.8rem;
+            }
+
+            .table th {
+                font-size: 0.7rem;
+                padding: 0.5rem 0.3rem;
+            }
+
+            .btn-action {
+                padding: 0.25rem 0.4rem;
+                font-size: 0.7rem;
+            }
+
+            .badge {
+                font-size: 0.65rem;
+                padding: 0.2rem 0.4rem;
+            }
+
+            .warehouse-code {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Enhanced Mobile Card Styles */
+        @media (max-width: 767.98px) {
+            .warehouse-card {
+                margin-bottom: 0.75rem;
+            }
+
+            .warehouse-card .card-header {
+                padding: 0.5rem 0.75rem;
+            }
+
+            .warehouse-card .card-body {
+                padding: 0.75rem;
+            }
+
+            .warehouse-card .card-title {
+                font-size: 1rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .warehouse-card .row.g-2>* {
+                margin-bottom: 0.5rem;
+            }
+
+            .warehouse-card .btn-sm {
+                padding: 0.25rem 0.5rem;
+                font-size: 0.7rem;
+            }
+        }
+
+        /* Enhanced Table Scroll Features */
+        .table-responsive-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .table-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .table-controls .btn {
+            transition: all 0.3s ease;
+        }
+
+        .table-controls .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-responsive {
+            position: relative;
+            overflow: auto;
+            max-height: 70vh;
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Scroll Indicators - Using separate elements to avoid conflicts */
+        .table-responsive {
+            position: relative;
+        }
+
+        .scroll-indicator-left,
+        .scroll-indicator-right,
+        .scroll-indicator-top,
+        .scroll-indicator-bottom {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .scroll-indicator-left {
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), transparent);
+        }
+
+        .scroll-indicator-right {
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(270deg, rgba(0, 0, 0, 0.1), transparent);
+        }
+
+        .scroll-indicator-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), transparent);
+        }
+
+        .scroll-indicator-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.1), transparent);
+        }
+
+        .table-responsive.scroll-left .scroll-indicator-left {
+            opacity: 1;
+        }
+
+        .table-responsive.scroll-right .scroll-indicator-right {
+            opacity: 1;
+        }
+
+        .table-responsive.scroll-top .scroll-indicator-top {
+            opacity: 1;
+        }
+
+        .table-responsive.scroll-bottom .scroll-indicator-bottom {
+            opacity: 1;
+        }
+
+        /* Custom Scrollbar Styling */
+        .table-responsive::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .table-responsive::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .table-responsive::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+        }
+
+        .table-responsive::-webkit-scrollbar-corner {
+            background: #f1f1f1;
+        }
+
+        /* Firefox Scrollbar Styling */
+        .table-responsive {
+            scrollbar-width: thin;
+            scrollbar-color: #007bff #f1f1f1;
+        }
+
+        /* Enhanced Table Styling for Scrolling */
+        .table {
+            min-width: 100%;
+            white-space: nowrap;
+        }
+
+        .table th,
+        .table td {
+            min-width: 120px;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .table th:first-child,
+        .table td:first-child {
+            min-width: 100px;
+        }
+
+        .table th:last-child,
+        .table td:last-child {
+            min-width: 100px;
+        }
+
+        /* Specific column handling for better text display */
+        .table td[title] {
+            cursor: help;
+        }
+
+        /* Allow badges to display properly */
+        .table td .badge {
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        /* Handle buttons in action column */
+        .table td .btn-group,
+        .table td .btn {
+            white-space: nowrap;
+        }
+
+        /* Special handling for warehouse codes */
+        .table td .warehouse-code {
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        /* Address and email columns - allow more width */
+        .table td:nth-child(9),
+        /* Address column */
+        .table td:nth-child(19)
+
+        /* Email column */
+            {
+            max-width: 250px;
+            min-width: 150px;
+        }
+
+        /* Action column - keep compact */
+        .table td:last-child {
+            max-width: 120px;
+            min-width: 100px;
+        }
+
+        /* Scroll Position Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            z-index: 15;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .table-responsive:hover .scroll-indicator {
+            opacity: 0.8;
+        }
+
+        /* Enhanced Badge Styles */
+        .badge {
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            border-radius: 4px;
+        }
+
+        .badge.bg-primary {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+        }
+
+        .badge.bg-success {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%) !important;
+        }
+
+        .badge.bg-warning {
+            background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%) !important;
+            color: #212529 !important;
+        }
+
+        .badge.bg-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #bd2130 100%) !important;
+        }
+
+        .badge.bg-info {
+            background: linear-gradient(135deg, #17a2b8 0%, #117a8b 100%) !important;
+        }
+
+        .badge.bg-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #545b62 100%) !important;
+        }
+
+        /* Table Sorting Styles */
+        .table th[scope="col"] {
+            position: relative;
+            user-select: none;
+        }
+
+        .table th[scope="col"]:hover {
+            background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+        }
+
+        .table th.sort-asc::after {
+            content: ' ↑';
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .table th.sort-desc::after {
+            content: ' ↓';
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        /* Table Row Selection */
+        .table-active {
+            background-color: rgba(0, 123, 255, 0.1) !important;
+        }
+
+        .table tbody tr {
+            cursor: pointer;
+        }
+
+        .table tbody tr.table-active:hover {
+            background-color: rgba(0, 123, 255, 0.15) !important;
+        }
+
+        /* Print styles */
+        @media print {
+
+            .navbar,
+            .btn,
+            .pagination {
+                display: none !important;
+            }
+
+            .search-section {
+                box-shadow: none;
+                border: 1px solid #000;
+            }
+
+            .table-responsive {
+                box-shadow: none;
+            }
+
+            .warehouse-card {
+                box-shadow: none;
+                border: 1px solid #000;
+                break-inside: avoid;
+                margin-bottom: 1rem;
+            }
+
+            .warehouse-card .card-header {
+                background: #f8f9fa !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-shop me-2"></i>Point Of Sale
+            </span>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <span class="nav-link">Home</span>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link">Inventory</span>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link">Stores</span>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link">Purchase</span>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link">Billing</span>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link">Loyalty</span>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <span class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-1"></i>User
+                        </span>
+                        <ul class="dropdown-menu">
+                            <li><span class="dropdown-item">Profile</span></li>
+                            <li><span class="dropdown-item">Settings</span></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><span class="dropdown-item">Logout</span></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Secondary Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <span class="nav-link active">
+                        <i class="bi bi-warehouse me-1"></i>Warehouses
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link">
+                        <i class="bi bi-truck me-1"></i>Suppliers
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link">
+                        <i class="bi bi-box-seam me-1"></i>Items
+                    </span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <!-- Page Title -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="section-title mb-0">
+                        <i class="bi bi-warehouse me-2"></i>Warehouse Management
+                    </h2>
+                    <button class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-1"></i>New Warehouse
+                    </button>
+                </div>
+
+                <!-- Search Section -->
+                <div class="search-section">
+                    <h5 class="section-title">
+                        <i class="bi bi-search me-2"></i>Search & Filters
+                    </h5>
+                    <div class="row g-3">
+                        <div class="col-md-3 col-sm-6">
+                            <label for="warehouseCode" class="form-label">Warehouse Code</label>
+                            <input type="text" class="form-control" id="warehouseCode"
+                                placeholder="Enter warehouse code">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="warehouseName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="warehouseName"
+                                placeholder="Enter warehouse name">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="warehouseType" class="form-label">Type</label>
+                            <select class="form-select" id="warehouseType">
+                                <option value="">Select Type</option>
+                                <option value="internal">Internal</option>
+                                <option value="external">External</option>
+                                <option value="distribution">Distribution</option>
+                                <option value="retail">Retail</option>
+                                <option value="cold-storage">Cold Storage</option>
+                                <option value="bonded">Bonded</option>
+                                <option value="cross-dock">Cross Dock</option>
+                                <option value="fulfillment">Fulfillment Center</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="location" placeholder="City, State, Country">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="capacityRange" class="form-label">Capacity Range (sq ft)</label>
+                            <div class="d-flex">
+                                <input type="number" class="form-control me-2" id="minCapacity" placeholder="Min"
+                                    min="0">
+                                <input type="number" class="form-control" id="maxCapacity" placeholder="Max" min="0">
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="ratingRange" class="form-label">Quality Rating</label>
+                            <input type="range" class="form-range" id="ratingRange" min="1" max="5" value="3">
+                            <div class="d-flex justify-content-between">
+                                <small>1</small>
+                                <small>5</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Priority Level</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="priorityLevel" id="priorityCritical"
+                                    value="critical">
+                                <label class="form-check-label" for="priorityCritical">Critical</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="priorityLevel" id="priorityHigh"
+                                    value="high">
+                                <label class="form-check-label" for="priorityHigh">High</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="priorityLevel" id="priorityMedium"
+                                    value="medium">
+                                <label class="form-check-label" for="priorityMedium">Medium</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="priorityLevel" id="priorityLow"
+                                    value="low">
+                                <label class="form-check-label" for="priorityLow">Low</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Warehouse Features</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="climateControl" value="climate">
+                                <label class="form-check-label" for="climateControl">Climate Control</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="securitySystem" value="security">
+                                <label class="form-check-label" for="securitySystem">24/7 Security</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="loadingDock" value="loading">
+                                <label class="form-check-label" for="loadingDock">Loading Dock</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="forkliftAccess" value="forklift">
+                                <label class="form-check-label" for="forkliftAccess">Forklift Access</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="createdDateFrom" class="form-label">Created Date From</label>
+                            <input type="date" class="form-control" id="createdDateFrom">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="createdDateTo" class="form-label">Created Date To</label>
+                            <input type="date" class="form-control" id="createdDateTo">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="lastInspectionDate" class="form-label">Last Inspection</label>
+                            <input type="date" class="form-control" id="lastInspectionDate">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Services Available</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="packagingService" value="packaging">
+                                <label class="form-check-label" for="packagingService">Packaging</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="shippingService" value="shipping">
+                                <label class="form-check-label" for="shippingService">Shipping</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="inventoryManagement"
+                                    value="inventory">
+                                <label class="form-check-label" for="inventoryManagement">Inventory Management</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="qualityControl" value="quality">
+                                <label class="form-check-label" for="qualityControl">Quality Control</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Compliance Status</label>
+                            <select class="form-select" id="complianceStatus">
+                                <option value="">All Status</option>
+                                <option value="compliant">Compliant</option>
+                                <option value="review">Under Review</option>
+                                <option value="non-compliant">Non-Compliant</option>
+                                <option value="expired">Expired</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="insuranceStatus" class="form-label">Insurance Status</label>
+                            <select class="form-select" id="insuranceStatus">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="expiring">Expiring Soon</option>
+                                <option value="expired">Expired</option>
+                                <option value="pending">Pending</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Operating Hours</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="operatingHours" id="hours247"
+                                    value="24/7">
+                                <label class="form-check-label" for="hours247">24/7</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="operatingHours" id="hoursBusiness"
+                                    value="business">
+                                <label class="form-check-label" for="hoursBusiness">Business Hours</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="operatingHours" id="hoursExtended"
+                                    value="extended">
+                                <label class="form-check-label" for="hoursExtended">Extended Hours</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="zoneFilter" class="form-label">Zone</label>
+                            <select class="form-select" id="zoneFilter">
+                                <option value="">All Zones</option>
+                                <option value="zone-a">Zone A</option>
+                                <option value="zone-b">Zone B</option>
+                                <option value="zone-c">Zone C</option>
+                                <option value="zone-d">Zone D</option>
+                                <option value="zone-e">Zone E</option>
+                                <option value="zone-f">Zone F</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Document Status</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="hasLicense" value="license">
+                                <label class="form-check-label" for="hasLicense">Valid License</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="hasPermit" value="permit">
+                                <label class="form-check-label" for="hasPermit">Valid Permit</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="hasInsurance" value="insurance">
+                                <label class="form-check-label" for="hasInsurance">Insurance Document</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="hasInspection" value="inspection">
+                                <label class="form-check-label" for="hasInspection">Recent Inspection</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="contactPerson" class="form-label">Contact Person</label>
+                            <input type="text" class="form-control" id="contactPerson"
+                                placeholder="Contact person name">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="phoneNumber" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phoneNumber" placeholder="Phone number">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="emailAddress" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="emailAddress" placeholder="Email address">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="website" class="form-label">Website</label>
+                            <input type="url" class="form-control" id="website" placeholder="Website URL">
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <label for="address" class="form-label">Full Address</label>
+                            <textarea class="form-control" id="address" rows="2"
+                                placeholder="Enter complete address"></textarea>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <label for="specialNotes" class="form-label">Special Notes/Requirements</label>
+                            <textarea class="form-control" id="specialNotes" rows="2"
+                                placeholder="Any special notes or requirements"></textarea>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="uploadDocuments" class="form-label">Upload Documents</label>
+                            <input type="file" class="form-control" id="uploadDocuments" multiple
+                                accept=".pdf,.doc,.docx,.jpg,.png">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="uploadImages" class="form-label">Upload Images</label>
+                            <input type="file" class="form-control" id="uploadImages" multiple
+                                accept=".jpg,.jpeg,.png,.gif">
+                        </div>
+                        <div class="col-md-3 col-sm-6 d-flex align-items-end">
+                            <div class="form-check me-3">
+                                <input class="form-check-input" type="checkbox" id="activeWarehouses" checked>
+                                <label class="form-check-label" for="activeWarehouses">
+                                    Active Warehouse(s)
+                                </label>
+                            </div>
+                        </div>
+                        <!-- Additional Advanced Fields -->
+                        <div class="col-12">
+                            <hr class="my-4">
+                            <h6 class="section-title">
+                                <i class="bi bi-gear me-2"></i>Advanced Configuration
+                            </h6>
+                        </div>
+
+                        <!-- Warehouse Size Categories -->
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Warehouse Size Category</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="sizeCategory" id="sizeSmall"
+                                    value="small">
+                                <label class="form-check-label" for="sizeSmall">Small (&lt; 5,000 sq ft)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="sizeCategory" id="sizeMedium"
+                                    value="medium">
+                                <label class="form-check-label" for="sizeMedium">Medium (5,000 - 25,000 sq ft)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="sizeCategory" id="sizeLarge"
+                                    value="large">
+                                <label class="form-check-label" for="sizeLarge">Large (25,000 - 100,000 sq ft)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="sizeCategory" id="sizeMega"
+                                    value="mega">
+                                <label class="form-check-label" for="sizeMega">Mega (&gt; 100,000 sq ft)</label>
+                            </div>
+                        </div>
+
+                        <!-- Storage Types -->
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Storage Types Available</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rackStorage" value="rack">
+                                <label class="form-check-label" for="rackStorage">Rack Storage</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="floorStorage" value="floor">
+                                <label class="form-check-label" for="floorStorage">Floor Storage</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="coldStorage" value="cold">
+                                <label class="form-check-label" for="coldStorage">Cold Storage</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="hazmatStorage" value="hazmat">
+                                <label class="form-check-label" for="hazmatStorage">Hazmat Storage</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="automatedStorage" value="automated">
+                                <label class="form-check-label" for="automatedStorage">Automated Storage</label>
+                            </div>
+                        </div>
+
+                        <!-- Technology Infrastructure -->
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Technology Infrastructure</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="wifiNetwork" value="wifi">
+                                <label class="form-check-label" for="wifiNetwork">WiFi Network</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="barcodeSystem" value="barcode">
+                                <label class="form-check-label" for="barcodeSystem">Barcode System</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rfidSystem" value="rfid">
+                                <label class="form-check-label" for="rfidSystem">RFID System</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="cctvSystem" value="cctv">
+                                <label class="form-check-label" for="cctvSystem">CCTV System</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="wmsIntegration" value="wms">
+                                <label class="form-check-label" for="wmsIntegration">WMS Integration</label>
+                            </div>
+                        </div>
+
+                        <!-- Certification & Standards -->
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Certifications & Standards</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="iso9001" value="iso9001">
+                                <label class="form-check-label" for="iso9001">ISO 9001</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="iso14001" value="iso14001">
+                                <label class="form-check-label" for="iso14001">ISO 14001</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="haccp" value="haccp">
+                                <label class="form-check-label" for="haccp">HACCP</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="gmp" value="gmp">
+                                <label class="form-check-label" for="gmp">GMP</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="fsma" value="fsma">
+                                <label class="form-check-label" for="fsma">FSMA</label>
+                            </div>
+                        </div>
+
+                        <!-- Environmental Controls -->
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Environmental Controls</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="temperatureControl"
+                                    value="temperature">
+                                <label class="form-check-label" for="temperatureControl">Temperature Control</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="humidityControl" value="humidity">
+                                <label class="form-check-label" for="humidityControl">Humidity Control</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="airFiltration" value="air">
+                                <label class="form-check-label" for="airFiltration">Air Filtration</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="ventilation" value="ventilation">
+                                <label class="form-check-label" for="ventilation">Ventilation System</label>
+                            </div>
+                        </div>
+
+                        <!-- Access Control -->
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Access Control</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="accessControl" id="accessBasic"
+                                    value="basic">
+                                <label class="form-check-label" for="accessBasic">Basic (Key/Card)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="accessControl" id="accessBiometric"
+                                    value="biometric">
+                                <label class="form-check-label" for="accessBiometric">Biometric</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="accessControl" id="accessMultiFactor"
+                                    value="multifactor">
+                                <label class="form-check-label" for="accessMultiFactor">Multi-Factor</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="accessControl" id="accessAdvanced"
+                                    value="advanced">
+                                <label class="form-check-label" for="accessAdvanced">Advanced (AI-based)</label>
+                            </div>
+                        </div>
+
+                        <!-- Payment Terms -->
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Payment Terms</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentTerms" id="paymentNet15"
+                                    value="net15">
+                                <label class="form-check-label" for="paymentNet15">Net 15</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentTerms" id="paymentNet30"
+                                    value="net30">
+                                <label class="form-check-label" for="paymentNet30">Net 30</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentTerms" id="paymentNet45"
+                                    value="net45">
+                                <label class="form-check-label" for="paymentNet45">Net 45</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentTerms" id="paymentNet60"
+                                    value="net60">
+                                <label class="form-check-label" for="paymentNet60">Net 60</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentTerms" id="paymentCOD"
+                                    value="cod">
+                                <label class="form-check-label" for="paymentCOD">COD</label>
+                            </div>
+                        </div>
+
+                        <!-- Contract Duration -->
+                        <div class="col-md-3 col-sm-6">
+                            <label class="form-label">Preferred Contract Duration</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="contractDuration"
+                                    id="contractMonthly" value="monthly">
+                                <label class="form-check-label" for="contractMonthly">Monthly</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="contractDuration"
+                                    id="contractQuarterly" value="quarterly">
+                                <label class="form-check-label" for="contractQuarterly">Quarterly</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="contractDuration" id="contractAnnual"
+                                    value="annual">
+                                <label class="form-check-label" for="contractAnnual">Annual</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="contractDuration"
+                                    id="contractMultiYear" value="multi-year">
+                                <label class="form-check-label" for="contractMultiYear">Multi-Year</label>
+                            </div>
+                        </div>
+
+                        <!-- Additional Contact Information -->
+                        <div class="col-md-4 col-sm-6">
+                            <label for="emergencyContact" class="form-label">Emergency Contact</label>
+                            <input type="text" class="form-control" id="emergencyContact"
+                                placeholder="Emergency contact name">
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <label for="emergencyPhone" class="form-label">Emergency Phone</label>
+                            <input type="tel" class="form-control" id="emergencyPhone"
+                                placeholder="Emergency phone number">
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <label for="backupContact" class="form-label">Backup Contact</label>
+                            <input type="text" class="form-control" id="backupContact"
+                                placeholder="Backup contact person">
+                        </div>
+
+                        <!-- Financial Information -->
+                        <div class="col-md-3 col-sm-6">
+                            <label for="creditLimit" class="form-label">Credit Limit ($)</label>
+                            <input type="number" class="form-control" id="creditLimit" placeholder="0" min="0"
+                                step="1000">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="currentBalance" class="form-label">Current Balance ($)</label>
+                            <input type="number" class="form-control" id="currentBalance" placeholder="0" min="0"
+                                step="1000">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="discountRate" class="form-label">Discount Rate (%)</label>
+                            <input type="number" class="form-control" id="discountRate" placeholder="0" min="0"
+                                max="100" step="0.1">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="taxRate" class="form-label">Tax Rate (%)</label>
+                            <input type="number" class="form-control" id="taxRate" placeholder="0" min="0" max="100"
+                                step="0.1">
+                        </div>
+
+                        <!-- Performance Metrics -->
+                        <div class="col-md-3 col-sm-6">
+                            <label for="deliveryTime" class="form-label">Average Delivery Time (hours)</label>
+                            <input type="number" class="form-control" id="deliveryTime" placeholder="0" min="0"
+                                step="0.5">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="accuracyRate" class="form-label">Order Accuracy Rate (%)</label>
+                            <input type="number" class="form-control" id="accuracyRate" placeholder="0" min="0"
+                                max="100" step="0.1">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="satisfactionRating" class="form-label">Customer Satisfaction (1-10)</label>
+                            <input type="range" class="form-range" id="satisfactionRating" min="1" max="10" value="5">
+                            <div class="d-flex justify-content-between">
+                                <small>1</small>
+                                <small>10</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="utilizationRate" class="form-label">Capacity Utilization (%)</label>
+                            <input type="number" class="form-control" id="utilizationRate" placeholder="0" min="0"
+                                max="100" step="0.1">
+                        </div>
+
+                        <!-- Additional File Uploads -->
+                        <div class="col-md-3 col-sm-6">
+                            <label for="uploadContracts" class="form-label">Upload Contracts</label>
+                            <input type="file" class="form-control" id="uploadContracts" multiple
+                                accept=".pdf,.doc,.docx">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="uploadCertificates" class="form-label">Upload Certificates</label>
+                            <input type="file" class="form-control" id="uploadCertificates" multiple
+                                accept=".pdf,.jpg,.png">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="uploadInsurance" class="form-label">Upload Insurance Docs</label>
+                            <input type="file" class="form-control" id="uploadInsurance" multiple
+                                accept=".pdf,.doc,.docx">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="uploadAuditReports" class="form-label">Upload Audit Reports</label>
+                            <input type="file" class="form-control" id="uploadAuditReports" multiple
+                                accept=".pdf,.xls,.xlsx">
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="col-md-3 col-sm-6 d-flex align-items-end">
+                            <button class="btn btn-primary me-2">
+                                <i class="bi bi-search me-1"></i>Find
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Warehouse Table -->
+                <div class="table-responsive-container">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="section-title mb-0">
+                            <i class="bi bi-table me-2"></i>WAREHOUSE(S)
+                        </h5>
+                        <div class="table-controls">
+                            <div class="btn-group me-2" role="group">
+                                <button class="btn btn-outline-secondary btn-sm" id="scrollLeft" title="Scroll Left">
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm" id="scrollRight" title="Scroll Right">
+                                    <i class="bi bi-chevron-right"></i>
+                                </button>
+                            </div>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-outline-secondary btn-sm" id="scrollUp" title="Scroll Up">
+                                    <i class="bi bi-chevron-up"></i>
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm" id="scrollDown" title="Scroll Down">
+                                    <i class="bi bi-chevron-down"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive" id="warehouseTable">
+                        <!-- Scroll Indicators -->
+                        <div class="scroll-indicator-left"></div>
+                        <div class="scroll-indicator-right"></div>
+                        <div class="scroll-indicator-top"></div>
+                        <div class="scroll-indicator-bottom"></div>
+
+                        <!-- Position Indicator -->
+                        <div class="scroll-indicator" id="scrollIndicator">
+                            <span id="scrollPosition">Position: 0%</span>
+                        </div>
+
+                        <!-- Desktop Table View -->
+                        <div class="d-none d-lg-block">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Warehouse Code</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Type</th>
+                                        <th scope="col" class="d-none-mobile">Business Name</th>
+                                        <th scope="col" class="d-none-mobile">Branch</th>
+                                        <th scope="col" class="d-none-mobile">Label</th>
+                                        <th scope="col" class="d-none-mobile">TIN</th>
+                                        <th scope="col" class="d-none-mobile">FSSAI Code</th>
+                                        <th scope="col" class="d-none-mobile">Address</th>
+                                        <th scope="col" class="d-none-mobile">Business Preference</th>
+                                        <th scope="col">Active</th>
+                                        <th scope="col" class="d-none-mobile">Created By</th>
+                                        <th scope="col" class="d-none-mobile">Created At</th>
+                                        <th scope="col" class="d-none-mobile">Updated By</th>
+                                        <th scope="col" class="d-none-mobile">Updated At</th>
+                                        <th scope="col" class="d-none-mobile">Capacity</th>
+                                        <th scope="col" class="d-none-mobile">Contact Person</th>
+                                        <th scope="col" class="d-none-mobile">Phone</th>
+                                        <th scope="col" class="d-none-mobile">Email</th>
+                                        <th scope="col" class="d-none-mobile">Operating Hours</th>
+                                        <th scope="col" class="d-none-mobile">Security Level</th>
+                                        <th scope="col" class="d-none-mobile">Climate Control</th>
+                                        <th scope="col" class="d-none-mobile">Insurance Status</th>
+                                        <th scope="col" class="d-none-mobile">Compliance Status</th>
+                                        <th scope="col" class="d-none-mobile">Last Inspection</th>
+                                        <th scope="col" class="d-none-mobile">Zone</th>
+                                        <th scope="col" class="d-none-mobile">Priority Level</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH001</span></td>
+                                        <td>Central Warehouse</td>
+                                        <td><span class="badge bg-primary">internal</span></td>
+                                        <td class="d-none-mobile">Global Supply Co.</td>
+                                        <td class="d-none-mobile">Main Branch</td>
+                                        <td class="d-none-mobile"><span class="badge bg-secondary">CWH</span></td>
+                                        <td class="d-none-mobile">TIN123456789</td>
+                                        <td class="d-none-mobile">FSSAI987654321</td>
+                                        <td class="d-none-mobile" title="1234 Industrial Road, Metropolis, NY 10101">
+                                            1234 Industrial Road, Metropolis, NY 10101</td>
+                                        <td class="d-none-mobile">Priority handling</td>
+                                        <td><span class="badge bg-success status-badge">Yes</span></td>
+                                        <td class="d-none-mobile">admin</td>
+                                        <td class="d-none-mobile">1/15/2023, 3:30:00 PM</td>
+                                        <td class="d-none-mobile">admin</td>
+                                        <td class="d-none-mobile">5/20/2024, 9:00:00 PM</td>
+                                        <td class="d-none-mobile">10,000 sq ft</td>
+                                        <td class="d-none-mobile">John Smith</td>
+                                        <td class="d-none-mobile">+1-555-0123</td>
+                                        <td class="d-none-mobile" title="john.smith@globalsupply.com">
+                                            john.smith@globalsupply.com</td>
+                                        <td class="d-none-mobile">24/7</td>
+                                        <td class="d-none-mobile"><span class="badge bg-warning">High</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-info">Temperature</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Active</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Compliant</span></td>
+                                        <td class="d-none-mobile">4/15/2024</td>
+                                        <td class="d-none-mobile">Zone A</td>
+                                        <td class="d-none-mobile"><span class="badge bg-danger">Critical</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH002</span></td>
+                                        <td>East Warehouse</td>
+                                        <td><span class="badge bg-warning">external</span></td>
+                                        <td class="d-none-mobile">Eastside Logistics</td>
+                                        <td class="d-none-mobile">East Branch</td>
+                                        <td class="d-none-mobile"><span class="badge bg-secondary">EWH</span></td>
+                                        <td class="d-none-mobile">TIN987654321</td>
+                                        <td class="d-none-mobile">FSSAI123456789</td>
+                                        <td class="d-none-mobile" title="789 East Park Ave, Gotham, NY 10022">789 East
+                                            Park Ave, Gotham, NY 10022</td>
+                                        <td class="d-none-mobile">Standard</td>
+                                        <td><span class="badge bg-secondary status-badge">No</span></td>
+                                        <td class="d-none-mobile">manager</td>
+                                        <td class="d-none-mobile">11/10/2022, 2:45:00 PM</td>
+                                        <td class="d-none-mobile">manager</td>
+                                        <td class="d-none-mobile">4/10/2024, 4:30:00 PM</td>
+                                        <td class="d-none-mobile">5,000 sq ft</td>
+                                        <td class="d-none-mobile">Jane Doe</td>
+                                        <td class="d-none-mobile">+1-555-0456</td>
+                                        <td class="d-none-mobile" title="jane.doe@eastside.com">jane.doe@eastside.com
+                                        </td>
+                                        <td class="d-none-mobile">6 AM - 10 PM</td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Medium</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-secondary">Standard</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-warning">Expiring</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-warning">Review</span></td>
+                                        <td class="d-none-mobile">3/20/2024</td>
+                                        <td class="d-none-mobile">Zone B</td>
+                                        <td class="d-none-mobile"><span class="badge bg-warning">Medium</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH003</span></td>
+                                        <td>North Distribution Center</td>
+                                        <td><span class="badge bg-info">distribution</span></td>
+                                        <td class="d-none-mobile">North Logistics Inc.</td>
+                                        <td class="d-none-mobile">North Branch</td>
+                                        <td class="d-none-mobile"><span class="badge bg-secondary">NDC</span></td>
+                                        <td class="d-none-mobile">TIN456789123</td>
+                                        <td class="d-none-mobile">FSSAI456789123</td>
+                                        <td class="d-none-mobile" title="456 North Blvd, Springfield, IL 62701">456
+                                            North Blvd, Springfield, IL 62701</td>
+                                        <td class="d-none-mobile">Express delivery</td>
+                                        <td><span class="badge bg-success status-badge">Yes</span></td>
+                                        <td class="d-none-mobile">supervisor</td>
+                                        <td class="d-none-mobile">2/20/2023, 10:15:00 AM</td>
+                                        <td class="d-none-mobile">supervisor</td>
+                                        <td class="d-none-mobile">6/10/2024, 2:15:00 PM</td>
+                                        <td class="d-none-mobile">15,000 sq ft</td>
+                                        <td class="d-none-mobile">Mike Johnson</td>
+                                        <td class="d-none-mobile">+1-555-0789</td>
+                                        <td class="d-none-mobile" title="mike.johnson@northlogistics.com">
+                                            mike.johnson@northlogistics.com</td>
+                                        <td class="d-none-mobile">5 AM - 11 PM</td>
+                                        <td class="d-none-mobile"><span class="badge bg-danger">High</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-info">Humidity</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Active</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Compliant</span></td>
+                                        <td class="d-none-mobile">5/25/2024</td>
+                                        <td class="d-none-mobile">Zone A</td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">High</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH004</span></td>
+                                        <td>South Storage Facility</td>
+                                        <td><span class="badge bg-success">retail</span></td>
+                                        <td class="d-none-mobile">South Retail Solutions</td>
+                                        <td class="d-none-mobile">South Branch</td>
+                                        <td class="d-none-mobile"><span class="badge bg-secondary">SSF</span></td>
+                                        <td class="d-none-mobile">TIN789123456</td>
+                                        <td class="d-none-mobile">FSSAI789123456</td>
+                                        <td class="d-none-mobile" title="321 South Commerce Blvd, Houston, TX 77001">321
+                                            South Commerce Blvd, Houston, TX 77001</td>
+                                        <td class="d-none-mobile">Retail focus</td>
+                                        <td><span class="badge bg-success status-badge">Yes</span></td>
+                                        <td class="d-none-mobile">supervisor</td>
+                                        <td class="d-none-mobile">3/15/2023, 8:30:00 AM</td>
+                                        <td class="d-none-mobile">supervisor</td>
+                                        <td class="d-none-mobile">7/15/2024, 11:45:00 AM</td>
+                                        <td class="d-none-mobile">8,500 sq ft</td>
+                                        <td class="d-none-mobile">Sarah Wilson</td>
+                                        <td class="d-none-mobile">+1-555-0321</td>
+                                        <td class="d-none-mobile">sarah.wilson@southretail.com</td>
+                                        <td class="d-none-mobile">7 AM - 9 PM</td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Medium</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-secondary">Standard</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Active</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Compliant</span></td>
+                                        <td class="d-none-mobile">6/30/2024</td>
+                                        <td class="d-none-mobile">Zone C</td>
+                                        <td class="d-none-mobile"><span class="badge bg-info">Medium</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH005</span></td>
+                                        <td>West Coast Distribution Hub</td>
+                                        <td><span class="badge bg-danger">fulfillment</span></td>
+                                        <td class="d-none-mobile">West Coast Logistics</td>
+                                        <td class="d-none-mobile">West Branch</td>
+                                        <td class="d-none-mobile"><span class="badge bg-secondary">WCDH</span></td>
+                                        <td class="d-none-mobile">TIN321654987</td>
+                                        <td class="d-none-mobile">FSSAI321654987</td>
+                                        <td class="d-none-mobile">987 West Industrial Way, Los Angeles, CA 90210</td>
+                                        <td class="d-none-mobile">Express fulfillment</td>
+                                        <td><span class="badge bg-success status-badge">Yes</span></td>
+                                        <td class="d-none-mobile">admin</td>
+                                        <td class="d-none-mobile">4/20/2023, 2:15:00 PM</td>
+                                        <td class="d-none-mobile">admin</td>
+                                        <td class="d-none-mobile">8/10/2024, 3:20:00 PM</td>
+                                        <td class="d-none-mobile">25,000 sq ft</td>
+                                        <td class="d-none-mobile">Robert Chen</td>
+                                        <td class="d-none-mobile">+1-555-0654</td>
+                                        <td class="d-none-mobile">robert.chen@westcoastlogistics.com</td>
+                                        <td class="d-none-mobile">24/7</td>
+                                        <td class="d-none-mobile"><span class="badge bg-danger">High</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-info">Temperature &
+                                                Humidity</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Active</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Compliant</span></td>
+                                        <td class="d-none-mobile">8/5/2024</td>
+                                        <td class="d-none-mobile">Zone A</td>
+                                        <td class="d-none-mobile"><span class="badge bg-danger">Critical</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH006</span></td>
+                                        <td>Cold Storage Facility</td>
+                                        <td><span class="badge bg-info">cold-storage</span></td>
+                                        <td class="d-none-mobile">Arctic Cold Storage Inc.</td>
+                                        <td class="d-none-mobile">Cold Branch</td>
+                                        <td class="d-none-mobile"><span class="badge bg-secondary">CSF</span></td>
+                                        <td class="d-none-mobile">TIN654987321</td>
+                                        <td class="d-none-mobile">FSSAI654987321</td>
+                                        <td class="d-none-mobile">555 Freezer Lane, Anchorage, AK 99501</td>
+                                        <td class="d-none-mobile">Specialized cold storage</td>
+                                        <td><span class="badge bg-success status-badge">Yes</span></td>
+                                        <td class="d-none-mobile">manager</td>
+                                        <td class="d-none-mobile">5/10/2023, 10:45:00 AM</td>
+                                        <td class="d-none-mobile">manager</td>
+                                        <td class="d-none-mobile">9/15/2024, 4:30:00 PM</td>
+                                        <td class="d-none-mobile">12,000 sq ft</td>
+                                        <td class="d-none-mobile">Lisa Anderson</td>
+                                        <td class="d-none-mobile">+1-555-0987</td>
+                                        <td class="d-none-mobile">lisa.anderson@arcticcold.com</td>
+                                        <td class="d-none-mobile">24/7</td>
+                                        <td class="d-none-mobile"><span class="badge bg-danger">High</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-info">Sub-zero
+                                                Temperature</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Active</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Compliant</span></td>
+                                        <td class="d-none-mobile">9/10/2024</td>
+                                        <td class="d-none-mobile">Zone D</td>
+                                        <td class="d-none-mobile"><span class="badge bg-warning">High</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH007</span></td>
+                                        <td>Cross Dock Terminal</td>
+                                        <td><span class="badge bg-warning">cross-dock</span></td>
+                                        <td class="d-none-mobile">Cross Dock Express</td>
+                                        <td class="d-none-mobile">Terminal Branch</td>
+                                        <td class="d-none-mobile"><span class="badge bg-secondary">CDT</span></td>
+                                        <td class="d-none-mobile">TIN147258369</td>
+                                        <td class="d-none-mobile">FSSAI147258369</td>
+                                        <td class="d-none-mobile">789 Terminal Drive, Chicago, IL 60601</td>
+                                        <td class="d-none-mobile">Fast turnaround</td>
+                                        <td><span class="badge bg-secondary status-badge">No</span></td>
+                                        <td class="d-none-mobile">supervisor</td>
+                                        <td class="d-none-mobile">6/25/2023, 1:30:00 PM</td>
+                                        <td class="d-none-mobile">supervisor</td>
+                                        <td class="d-none-mobile">10/20/2024, 9:15:00 AM</td>
+                                        <td class="d-none-mobile">6,500 sq ft</td>
+                                        <td class="d-none-mobile">David Martinez</td>
+                                        <td class="d-none-mobile">+1-555-0741</td>
+                                        <td class="d-none-mobile">david.martinez@crossdockexpress.com</td>
+                                        <td class="d-none-mobile">5 AM - 8 PM</td>
+                                        <td class="d-none-mobile"><span class="badge bg-warning">Medium</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-secondary">Standard</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-warning">Expiring</span></td>
+                                        <td class="d-none-mobile"><span class="badge bg-warning">Review</span></td>
+                                        <td class="d-none-mobile">10/15/2024</td>
+                                        <td class="d-none-mobile">Zone B</td>
+                                        <td class="d-none-mobile"><span class="badge bg-success">Low</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Tablet Table View -->
+                        <div class="d-none d-md-block d-lg-none">
+                            <table class="table table-hover table-sm">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Code</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Type</th>
+                                        <th scope="col">Business</th>
+                                        <th scope="col">Address</th>
+                                        <th scope="col">Active</th>
+                                        <th scope="col">Contact</th>
+                                        <th scope="col">Capacity</th>
+                                        <th scope="col">Zone</th>
+                                        <th scope="col">Priority</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH001</span></td>
+                                        <td>Central Warehouse</td>
+                                        <td><span class="badge bg-primary">internal</span></td>
+                                        <td>Global Supply Co.</td>
+                                        <td class="text-truncate" style="max-width: 150px;"
+                                            title="1234 Industrial Road, Metropolis, NY 10101">1234 Industrial Road,
+                                            Metropolis, NY 10101</td>
+                                        <td><span class="badge bg-success status-badge">Yes</span></td>
+                                        <td>John Smith</td>
+                                        <td>10,000 sq ft</td>
+                                        <td>Zone A</td>
+                                        <td><span class="badge bg-danger">Critical</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH002</span></td>
+                                        <td>East Warehouse</td>
+                                        <td><span class="badge bg-warning">external</span></td>
+                                        <td>Eastside Logistics</td>
+                                        <td class="text-truncate" style="max-width: 150px;"
+                                            title="789 East Park Ave, Gotham, NY 10022">789 East Park Ave, Gotham, NY
+                                            10022</td>
+                                        <td><span class="badge bg-secondary status-badge">No</span></td>
+                                        <td>Jane Doe</td>
+                                        <td>5,000 sq ft</td>
+                                        <td>Zone B</td>
+                                        <td><span class="badge bg-warning">Medium</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH003</span></td>
+                                        <td>North Distribution Center</td>
+                                        <td><span class="badge bg-info">distribution</span></td>
+                                        <td>North Logistics Inc.</td>
+                                        <td class="text-truncate" style="max-width: 150px;"
+                                            title="456 North Blvd, Springfield, IL 62701">456 North Blvd, Springfield,
+                                            IL 62701</td>
+                                        <td><span class="badge bg-success status-badge">Yes</span></td>
+                                        <td>Mike Johnson</td>
+                                        <td>15,000 sq ft</td>
+                                        <td>Zone A</td>
+                                        <td><span class="badge bg-success">High</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Mobile Table View -->
+                        <div class="d-block d-md-none">
+                            <table class="table table-hover table-sm">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Warehouse Code</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Type</th>
+                                        <th scope="col">Business Name</th>
+                                        <th scope="col">Branch</th>
+                                        <th scope="col">Label</th>
+                                        <th scope="col">TIN</th>
+                                        <th scope="col">FSSAI Code</th>
+                                        <th scope="col">Address</th>
+                                        <th scope="col">Business Preference</th>
+                                        <th scope="col">Active</th>
+                                        <th scope="col">Created By</th>
+                                        <th scope="col">Created At</th>
+                                        <th scope="col">Updated By</th>
+                                        <th scope="col">Updated At</th>
+                                        <th scope="col">Capacity</th>
+                                        <th scope="col">Contact Person</th>
+                                        <th scope="col">Phone</th>
+                                        <th scope="col">Email</th>
+                                        <th scope="col">Operating Hours</th>
+                                        <th scope="col">Security Level</th>
+                                        <th scope="col">Climate Control</th>
+                                        <th scope="col">Insurance Status</th>
+                                        <th scope="col">Compliance Status</th>
+                                        <th scope="col">Last Inspection</th>
+                                        <th scope="col">Zone</th>
+                                        <th scope="col">Priority Level</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH001</span></td>
+                                        <td>Central Warehouse</td>
+                                        <td><span class="badge bg-primary">internal</span></td>
+                                        <td>Global Supply Co.</td>
+                                        <td>Main Branch</td>
+                                        <td><span class="badge bg-secondary">CWH</span></td>
+                                        <td>TIN123456789</td>
+                                        <td>FSSAI987654321</td>
+                                        <td title="1234 Industrial Road, Metropolis, NY 10101">
+                                            1234 Industrial Road, Metropolis, NY 10101</td>
+                                        <td>Priority handling</td>
+                                        <td><span class="badge bg-success status-badge">Yes</span></td>
+                                        <td>admin</td>
+                                        <td>1/15/2023, 3:30:00 PM</td>
+                                        <td>admin</td>
+                                        <td>5/20/2024, 9:00:00 PM</td>
+                                        <td>10,000 sq ft</td>
+                                        <td>John Smith</td>
+                                        <td>+1-555-0123</td>
+                                        <td title="john.smith@globalsupply.com">
+                                            john.smith@globalsupply.com</td>
+                                        <td>24/7</td>
+                                        <td><span class="badge bg-warning">High</span></td>
+                                        <td><span class="badge bg-info">Temperature</span></td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td><span class="badge bg-success">Compliant</span></td>
+                                        <td>4/15/2024</td>
+                                        <td>Zone A</td>
+                                        <td><span class="badge bg-danger">Critical</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH002</span></td>
+                                        <td>East Warehouse</td>
+                                        <td><span class="badge bg-warning">external</span></td>
+                                        <td>Eastside Logistics</td>
+                                        <td>East Branch</td>
+                                        <td><span class="badge bg-secondary">EWH</span></td>
+                                        <td>TIN987654321</td>
+                                        <td>FSSAI123456789</td>
+                                        <td title="789 East Park Ave, Gotham, NY 10022">789 East
+                                            Park Ave, Gotham, NY 10022</td>
+                                        <td>Standard</td>
+                                        <td><span class="badge bg-secondary status-badge">No</span></td>
+                                        <td>manager</td>
+                                        <td>11/10/2022, 2:45:00 PM</td>
+                                        <td>manager</td>
+                                        <td>4/10/2024, 4:30:00 PM</td>
+                                        <td>5,000 sq ft</td>
+                                        <td>Jane Doe</td>
+                                        <td>+1-555-0456</td>
+                                        <td title="jane.doe@eastside.com">jane.doe@eastside.com
+                                        </td>
+                                        <td>6 AM - 10 PM</td>
+                                        <td><span class="badge bg-success">Medium</span></td>
+                                        <td><span class="badge bg-secondary">Standard</span></td>
+                                        <td><span class="badge bg-warning">Expiring</span></td>
+                                        <td><span class="badge bg-warning">Review</span></td>
+                                        <td>3/20/2024</td>
+                                        <td>Zone B</td>
+                                        <td><span class="badge bg-warning">Medium</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH003</span></td>
+                                        <td>North Distribution Center</td>
+                                        <td><span class="badge bg-info">distribution</span></td>
+                                        <td>North Logistics Inc.</td>
+                                        <td>North Branch</td>
+                                        <td><span class="badge bg-secondary">NDC</span></td>
+                                        <td>TIN456789123</td>
+                                        <td>FSSAI456789123</td>
+                                        <td title="456 North Blvd, Springfield, IL 62701">456
+                                            North Blvd, Springfield, IL 62701</td>
+                                        <td>Express delivery</td>
+                                        <td><span class="badge bg-success status-badge">Yes</span></td>
+                                        <td>supervisor</td>
+                                        <td>2/20/2023, 10:15:00 AM</td>
+                                        <td>supervisor</td>
+                                        <td>6/10/2024, 2:15:00 PM</td>
+                                        <td>15,000 sq ft</td>
+                                        <td>Mike Johnson</td>
+                                        <td>+1-555-0789</td>
+                                        <td title="mike.johnson@northlogistics.com">
+                                            mike.johnson@northlogistics.com</td>
+                                        <td>5 AM - 11 PM</td>
+                                        <td><span class="badge bg-danger">High</span></td>
+                                        <td><span class="badge bg-info">Humidity</span></td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td><span class="badge bg-success">Compliant</span></td>
+                                        <td>5/25/2024</td>
+                                        <td>Zone A</td>
+                                        <td><span class="badge bg-success">High</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH004</span></td>
+                                        <td>South Storage Facility</td>
+                                        <td><span class="badge bg-success">retail</span></td>
+                                        <td>South Retail Solutions</td>
+                                        <td>South Branch</td>
+                                        <td><span class="badge bg-secondary">SSF</span></td>
+                                        <td>TIN789123456</td>
+                                        <td>FSSAI789123456</td>
+                                        <td title="321 South Commerce Blvd, Houston, TX 77001">321
+                                            South Commerce Blvd, Houston, TX 77001</td>
+                                        <td>Retail focus</td>
+                                        <td><span class="badge bg-success status-badge">Yes</span></td>
+                                        <td>supervisor</td>
+                                        <td>3/15/2023, 8:30:00 AM</td>
+                                        <td>supervisor</td>
+                                        <td>7/15/2024, 11:45:00 AM</td>
+                                        <td>8,500 sq ft</td>
+                                        <td>Sarah Wilson</td>
+                                        <td>+1-555-0321</td>
+                                        <td>sarah.wilson@southretail.com</td>
+                                        <td>7 AM - 9 PM</td>
+                                        <td><span class="badge bg-success">Medium</span></td>
+                                        <td><span class="badge bg-secondary">Standard</span></td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td><span class="badge bg-success">Compliant</span></td>
+                                        <td>6/30/2024</td>
+                                        <td>Zone C</td>
+                                        <td><span class="badge bg-info">Medium</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH005</span></td>
+                                        <td>West Coast Distribution Hub</td>
+                                        <td><span class="badge bg-danger">fulfillment</span></td>
+                                        <td>West Coast Logistics</td>
+                                        <td>West Branch</td>
+                                        <td><span class="badge bg-secondary">WCDH</span></td>
+                                        <td>TIN321654987</td>
+                                        <td>FSSAI321654987</td>
+                                        <td>987 West Industrial Way, Los Angeles, CA 90210</td>
+                                        <td>Express fulfillment</td>
+                                        <td><span class="badge bg-success status-badge">Yes</span></td>
+                                        <td>admin</td>
+                                        <td>4/20/2023, 2:15:00 PM</td>
+                                        <td>admin</td>
+                                        <td>8/10/2024, 3:20:00 PM</td>
+                                        <td>25,000 sq ft</td>
+                                        <td>Robert Chen</td>
+                                        <td>+1-555-0654</td>
+                                        <td>robert.chen@westcoastlogistics.com</td>
+                                        <td>24/7</td>
+                                        <td><span class="badge bg-danger">High</span></td>
+                                        <td><span class="badge bg-info">Temperature &
+                                                Humidity</span></td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td><span class="badge bg-success">Compliant</span></td>
+                                        <td>8/5/2024</td>
+                                        <td>Zone A</td>
+                                        <td><span class="badge bg-danger">Critical</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH006</span></td>
+                                        <td>Cold Storage Facility</td>
+                                        <td><span class="badge bg-info">cold-storage</span></td>
+                                        <td>Arctic Cold Storage Inc.</td>
+                                        <td>Cold Branch</td>
+                                        <td><span class="badge bg-secondary">CSF</span></td>
+                                        <td>TIN654987321</td>
+                                        <td>FSSAI654987321</td>
+                                        <td>555 Freezer Lane, Anchorage, AK 99501</td>
+                                        <td>Specialized cold storage</td>
+                                        <td><span class="badge bg-success status-badge">Yes</span></td>
+                                        <td>manager</td>
+                                        <td>5/10/2023, 10:45:00 AM</td>
+                                        <td>manager</td>
+                                        <td>9/15/2024, 4:30:00 PM</td>
+                                        <td>12,000 sq ft</td>
+                                        <td>Lisa Anderson</td>
+                                        <td>+1-555-0987</td>
+                                        <td>lisa.anderson@arcticcold.com</td>
+                                        <td>24/7</td>
+                                        <td><span class="badge bg-danger">High</span></td>
+                                        <td><span class="badge bg-info">Sub-zero
+                                                Temperature</span></td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td><span class="badge bg-success">Compliant</span></td>
+                                        <td>9/10/2024</td>
+                                        <td>Zone D</td>
+                                        <td><span class="badge bg-warning">High</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="warehouse-code">WH007</span></td>
+                                        <td>Cross Dock Terminal</td>
+                                        <td><span class="badge bg-warning">cross-dock</span></td>
+                                        <td>Cross Dock Express</td>
+                                        <td>Terminal Branch</td>
+                                        <td><span class="badge bg-secondary">CDT</span></td>
+                                        <td>TIN147258369</td>
+                                        <td>FSSAI147258369</td>
+                                        <td>789 Terminal Drive, Chicago, IL 60601</td>
+                                        <td>Fast turnaround</td>
+                                        <td><span class="badge bg-secondary status-badge">No</span></td>
+                                        <td>supervisor</td>
+                                        <td>6/25/2023, 1:30:00 PM</td>
+                                        <td>supervisor</td>
+                                        <td>10/20/2024, 9:15:00 AM</td>
+                                        <td>6,500 sq ft</td>
+                                        <td>David Martinez</td>
+                                        <td>+1-555-0741</td>
+                                        <td>david.martinez@crossdockexpress.com</td>
+                                        <td>5 AM - 8 PM</td>
+                                        <td><span class="badge bg-warning">Medium</span></td>
+                                        <td><span class="badge bg-secondary">Standard</span></td>
+                                        <td><span class="badge bg-warning">Expiring</span></td>
+                                        <td><span class="badge bg-warning">Review</span></td>
+                                        <td>10/15/2024</td>
+                                        <td>Zone B</td>
+                                        <td><span class="badge bg-success">Low</span></td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-action" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-action" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Warehouse pagination" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item">
+                            <span class="page-link">Prev</span>
+                        </li>
+                        <li class="page-item active">
+                            <span class="page-link">1</span>
+                        </li>
+                        <li class="page-item">
+                            <span class="page-link">2</span>
+                        </li>
+                        <li class="page-item">
+                            <span class="page-link">3</span>
+                        </li>
+                        <li class="page-item">
+                            <span class="page-link">Next</span>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript for interactivity -->
+    <script>
+        // Add click handlers for action buttons
+        document.addEventListener('DOMContentLoaded', function () {
+            // Edit button handlers (both table and card views)
+            document.querySelectorAll('.btn-outline-primary').forEach(button => {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const warehouseCode = getWarehouseCodeFromButton(this);
+                    console.log('Edit warehouse clicked:', warehouseCode);
+                    // Add edit functionality here
+                    showEditModal(warehouseCode);
+                });
+            });
+
+            // Delete button handlers (both table and card views)
+            document.querySelectorAll('.btn-outline-danger').forEach(button => {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const warehouseCode = getWarehouseCodeFromButton(this);
+                    if (confirm(`Are you sure you want to delete warehouse ${warehouseCode}?`)) {
+                        console.log('Delete warehouse clicked:', warehouseCode);
+                        // Add delete functionality here
+                        deleteWarehouse(warehouseCode);
+                    }
+                });
+            });
+
+            // Table row click handlers for mobile
+            document.querySelectorAll('.table tbody tr').forEach(row => {
+                row.addEventListener('click', function (e) {
+                    // Don't trigger if clicking on buttons
+                    if (!e.target.closest('.btn')) {
+                        const warehouseCode = this.querySelector('.warehouse-code').textContent;
+                        console.log('Row clicked:', warehouseCode);
+                        // Add row click functionality here
+                        showWarehouseDetails(warehouseCode);
+                    }
+                });
+            });
+
+            // Search form handler
+            document.querySelector('.btn-primary').addEventListener('click', function () {
+                collectSearchCriteria();
+            });
+
+            // Reset form handler
+            document.querySelector('.btn-outline-secondary').addEventListener('click', function () {
+                resetSearchForm();
+            });
+
+            // Range slider value display
+            const ratingRange = document.getElementById('ratingRange');
+            if (ratingRange) {
+                ratingRange.addEventListener('input', function () {
+                    updateRangeValue(this);
+                });
+                updateRangeValue(ratingRange); // Initial value
+            }
+
+            // File upload handlers
+            document.getElementById('uploadDocuments').addEventListener('change', function () {
+                handleFileUpload(this, 'documents');
+            });
+
+            document.getElementById('uploadImages').addEventListener('change', function () {
+                handleFileUpload(this, 'images');
+            });
+
+            // Additional file upload handlers
+            document.getElementById('uploadContracts').addEventListener('change', function () {
+                handleFileUpload(this, 'contracts');
+            });
+
+            document.getElementById('uploadCertificates').addEventListener('change', function () {
+                handleFileUpload(this, 'certificates');
+            });
+
+            document.getElementById('uploadInsurance').addEventListener('change', function () {
+                handleFileUpload(this, 'insurance');
+            });
+
+            document.getElementById('uploadAuditReports').addEventListener('change', function () {
+                handleFileUpload(this, 'audit-reports');
+            });
+
+            // Additional range slider handlers
+            const satisfactionRating = document.getElementById('satisfactionRating');
+            if (satisfactionRating) {
+                satisfactionRating.addEventListener('input', function () {
+                    updateRangeValue(this, 'Satisfaction');
+                });
+                updateRangeValue(satisfactionRating, 'Satisfaction'); // Initial value
+            }
+
+            // Date validation
+            document.getElementById('createdDateFrom').addEventListener('change', function () {
+                validateDateRange('createdDateFrom', 'createdDateTo');
+            });
+
+            document.getElementById('createdDateTo').addEventListener('change', function () {
+                validateDateRange('createdDateFrom', 'createdDateTo');
+            });
+
+            // Real-time form validation
+            document.querySelectorAll('input, select, textarea').forEach(element => {
+                element.addEventListener('blur', function () {
+                    validateField(this);
+                });
+            });
+        });
+
+        function collectSearchCriteria() {
+            const criteria = {
+                // Basic fields
+                warehouseCode: document.getElementById('warehouseCode').value,
+                warehouseName: document.getElementById('warehouseName').value,
+                warehouseType: document.getElementById('warehouseType').value,
+                location: document.getElementById('location').value,
+
+                // Range fields
+                minCapacity: document.getElementById('minCapacity').value,
+                maxCapacity: document.getElementById('maxCapacity').value,
+                rating: document.getElementById('ratingRange').value,
+                satisfactionRating: document.getElementById('satisfactionRating').value,
+
+                // Financial fields
+                creditLimit: document.getElementById('creditLimit').value,
+                currentBalance: document.getElementById('currentBalance').value,
+                discountRate: document.getElementById('discountRate').value,
+                taxRate: document.getElementById('taxRate').value,
+
+                // Performance metrics
+                deliveryTime: document.getElementById('deliveryTime').value,
+                accuracyRate: document.getElementById('accuracyRate').value,
+                utilizationRate: document.getElementById('utilizationRate').value,
+
+                // Radio buttons
+                priorityLevel: document.querySelector('input[name="priorityLevel"]:checked')?.value,
+                operatingHours: document.querySelector('input[name="operatingHours"]:checked')?.value,
+                sizeCategory: document.querySelector('input[name="sizeCategory"]:checked')?.value,
+                accessControl: document.querySelector('input[name="accessControl"]:checked')?.value,
+                paymentTerms: document.querySelector('input[name="paymentTerms"]:checked')?.value,
+                contractDuration: document.querySelector('input[name="contractDuration"]:checked')?.value,
+
+                // Checkboxes
+                features: getCheckedValues(['climateControl', 'securitySystem', 'loadingDock', 'forkliftAccess']),
+                services: getCheckedValues(['packagingService', 'shippingService', 'inventoryManagement', 'qualityControl']),
+                documents: getCheckedValues(['hasLicense', 'hasPermit', 'hasInsurance', 'hasInspection']),
+
+                // New advanced checkboxes
+                storageTypes: getCheckedValues(['rackStorage', 'floorStorage', 'coldStorage', 'hazmatStorage', 'automatedStorage']),
+                technology: getCheckedValues(['wifiNetwork', 'barcodeSystem', 'rfidSystem', 'cctvSystem', 'wmsIntegration']),
+                certifications: getCheckedValues(['iso9001', 'iso14001', 'haccp', 'gmp', 'fsma']),
+                environmental: getCheckedValues(['temperatureControl', 'humidityControl', 'airFiltration', 'ventilation']),
+
+                // Select fields
+                complianceStatus: document.getElementById('complianceStatus').value,
+                insuranceStatus: document.getElementById('insuranceStatus').value,
+                zone: document.getElementById('zoneFilter').value,
+
+                // Date fields
+                createdDateFrom: document.getElementById('createdDateFrom').value,
+                createdDateTo: document.getElementById('createdDateTo').value,
+                lastInspectionDate: document.getElementById('lastInspectionDate').value,
+
+                // Contact fields
+                contactPerson: document.getElementById('contactPerson').value,
+                phoneNumber: document.getElementById('phoneNumber').value,
+                emailAddress: document.getElementById('emailAddress').value,
+                website: document.getElementById('website').value,
+                emergencyContact: document.getElementById('emergencyContact').value,
+                emergencyPhone: document.getElementById('emergencyPhone').value,
+                backupContact: document.getElementById('backupContact').value,
+
+                // Text areas
+                address: document.getElementById('address').value,
+                specialNotes: document.getElementById('specialNotes').value,
+
+                // Status
+                activeOnly: document.getElementById('activeWarehouses').checked
+            };
+
+            console.log('Search criteria collected:', criteria);
+            // Add search functionality here
+            return criteria;
+        }
+
+        function resetSearchForm() {
+            document.querySelectorAll('input, select, textarea').forEach(element => {
+                if (element.type === 'checkbox') {
+                    if (element.id === 'activeWarehouses') {
+                        element.checked = true; // Keep this checked
+                    } else {
+                        element.checked = false;
+                    }
+                } else if (element.type === 'radio') {
+                    element.checked = false;
+                } else if (element.type === 'range') {
+                    element.value = element.defaultValue || 3;
+                } else {
+                    element.value = '';
+                }
+            });
+
+            // Reset range value display
+            const ratingRange = document.getElementById('ratingRange');
+            if (ratingRange) {
+                updateRangeValue(ratingRange);
+            }
+
+            console.log('Form reset');
+        }
+
+        function getCheckedValues(checkboxIds) {
+            return checkboxIds.filter(id => {
+                const element = document.getElementById(id);
+                return element && element.checked;
+            });
+        }
+
+        function updateRangeValue(rangeElement, label = 'Rating') {
+            const value = rangeElement.value;
+            let displayElement = rangeElement.parentNode.querySelector('.range-value');
+
+            if (!displayElement) {
+                displayElement = document.createElement('div');
+                displayElement.className = 'range-value';
+                rangeElement.parentNode.appendChild(displayElement);
+            }
+
+            if (label === 'Satisfaction') {
+                displayElement.textContent = `${label}: ${value}/10`;
+            } else {
+                displayElement.textContent = `${label}: ${value}/5`;
+            }
+        }
+
+        function handleFileUpload(inputElement, type) {
+            const files = inputElement.files;
+            const infoElement = inputElement.parentNode.querySelector('.file-input-info');
+
+            if (files.length > 0) {
+                const fileNames = Array.from(files).map(file => file.name).join(', ');
+                if (!infoElement) {
+                    const newInfoElement = document.createElement('div');
+                    newInfoElement.className = 'file-input-info';
+                    inputElement.parentNode.appendChild(newInfoElement);
+                }
+
+                const info = inputElement.parentNode.querySelector('.file-input-info');
+                info.textContent = `${files.length} file(s) selected: ${fileNames}`;
+            } else {
+                if (infoElement) {
+                    infoElement.remove();
+                }
+            }
+        }
+
+        function validateDateRange(fromId, toId) {
+            const fromDate = document.getElementById(fromId).value;
+            const toDate = document.getElementById(toId).value;
+
+            if (fromDate && toDate && new Date(fromDate) > new Date(toDate)) {
+                alert('From date cannot be later than To date');
+                document.getElementById(toId).value = '';
+            }
+        }
+
+        function validateField(field) {
+            const value = field.value.trim();
+            let isValid = true;
+            let message = '';
+
+            // Remove existing validation styling
+            field.classList.remove('is-valid', 'is-invalid');
+
+            switch (field.type) {
+                case 'email':
+                    if (value && !isValidEmail(value)) {
+                        isValid = false;
+                        message = 'Please enter a valid email address';
+                    }
+                    break;
+                case 'tel':
+                    if (value && !isValidPhone(value)) {
+                        isValid = false;
+                        message = 'Please enter a valid phone number';
+                    }
+                    break;
+                case 'url':
+                    if (value && !isValidURL(value)) {
+                        isValid = false;
+                        message = 'Please enter a valid URL';
+                    }
+                    break;
+            }
+
+            if (field.required && !value) {
+                isValid = false;
+                message = 'This field is required';
+            }
+
+            if (!isValid) {
+                field.classList.add('is-invalid');
+                showFieldError(field, message);
+            } else if (value) {
+                field.classList.add('is-valid');
+                hideFieldError(field);
+            }
+
+            return isValid;
+        }
+
+        function showFieldError(field, message) {
+            let errorElement = field.parentNode.querySelector('.invalid-feedback');
+            if (!errorElement) {
+                errorElement = document.createElement('div');
+                errorElement.className = 'invalid-feedback';
+                field.parentNode.appendChild(errorElement);
+            }
+            errorElement.textContent = message;
+        }
+
+        function hideFieldError(field) {
+            const errorElement = field.parentNode.querySelector('.invalid-feedback');
+            if (errorElement) {
+                errorElement.remove();
+            }
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function isValidPhone(phone) {
+            const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+            return phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''));
+        }
+
+        function isValidURL(url) {
+            try {
+                new URL(url);
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        // Helper functions for table interactions
+        function getWarehouseCodeFromButton(button) {
+            // Try to find warehouse code from table row
+            const row = button.closest('tr');
+
+            if (row) {
+                return row.querySelector('.warehouse-code')?.textContent || 'Unknown';
+            }
+
+            return 'Unknown';
+        }
+
+        function showEditModal(warehouseCode) {
+            // Add loading state to button
+            const button = event.target.closest('.btn-outline-primary');
+            if (button) {
+                button.classList.add('loading');
+                setTimeout(() => {
+                    button.classList.remove('loading');
+                }, 1000);
+            }
+
+            // Here you would typically show a modal or navigate to edit page
+            console.log(`Opening edit modal for warehouse: ${warehouseCode}`);
+            // Example: $('#editModal').modal('show');
+        }
+
+        function deleteWarehouse(warehouseCode) {
+            // Add loading state to button
+            const button = event.target.closest('.btn-outline-danger');
+            if (button) {
+                button.classList.add('loading');
+                setTimeout(() => {
+                    button.classList.remove('loading');
+                    // Here you would remove the row or card from DOM
+                    console.log(`Warehouse ${warehouseCode} deleted successfully`);
+                }, 1000);
+            }
+        }
+
+        function showWarehouseDetails(warehouseCode) {
+            // Add visual feedback for card click
+            const card = event.currentTarget;
+            card.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                card.style.transform = '';
+            }, 150);
+
+            console.log(`Showing details for warehouse: ${warehouseCode}`);
+            // Here you would typically show a modal or navigate to details page
+        }
+
+        // Enhanced table functionality
+        function initializeTableFeatures() {
+            // Add sorting functionality
+            const tableHeaders = document.querySelectorAll('.table th[scope="col"]');
+            tableHeaders.forEach(header => {
+                header.style.cursor = 'pointer';
+                header.addEventListener('click', function () {
+                    sortTable(this);
+                });
+            });
+
+            // Add row selection
+            const tableRows = document.querySelectorAll('.table tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('click', function (e) {
+                    if (!e.target.closest('.btn')) {
+                        toggleRowSelection(this);
+                    }
+                });
+            });
+        }
+
+        function sortTable(header) {
+            const table = header.closest('table');
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            const columnIndex = Array.from(header.parentNode.children).indexOf(header);
+            const isAscending = header.classList.contains('sort-asc');
+
+            // Remove existing sort classes
+            header.parentNode.querySelectorAll('th').forEach(th => {
+                th.classList.remove('sort-asc', 'sort-desc');
+            });
+
+            // Add appropriate sort class
+            header.classList.add(isAscending ? 'sort-desc' : 'sort-asc');
+
+            // Sort rows
+            rows.sort((a, b) => {
+                const aValue = a.children[columnIndex].textContent.trim();
+                const bValue = b.children[columnIndex].textContent.trim();
+
+                if (isAscending) {
+                    return bValue.localeCompare(aValue);
+                } else {
+                    return aValue.localeCompare(bValue);
+                }
+            });
+
+            // Reorder rows in DOM
+            rows.forEach(row => tbody.appendChild(row));
+        }
+
+        function toggleRowSelection(row) {
+            row.classList.toggle('table-active');
+        }
+
+        // Initialize table features when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeTableFeatures();
+            initializeScrollFeatures();
+        });
+
+        // Enhanced Scroll Features
+        function initializeScrollFeatures() {
+            const tableContainer = document.getElementById('warehouseTable');
+            const scrollLeftBtn = document.getElementById('scrollLeft');
+            const scrollRightBtn = document.getElementById('scrollRight');
+            const scrollUpBtn = document.getElementById('scrollUp');
+            const scrollDownBtn = document.getElementById('scrollDown');
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            const scrollPosition = document.getElementById('scrollPosition');
+
+            if (!tableContainer) return;
+
+            // Horizontal scroll controls
+            if (scrollLeftBtn && scrollRightBtn) {
+                scrollLeftBtn.addEventListener('click', function () {
+                    tableContainer.scrollBy({
+                        left: -200,
+                        behavior: 'smooth'
+                    });
+                });
+
+                scrollRightBtn.addEventListener('click', function () {
+                    tableContainer.scrollBy({
+                        left: 200,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Vertical scroll controls
+            if (scrollUpBtn && scrollDownBtn) {
+                scrollUpBtn.addEventListener('click', function () {
+                    tableContainer.scrollBy({
+                        top: -100,
+                        behavior: 'smooth'
+                    });
+                });
+
+                scrollDownBtn.addEventListener('click', function () {
+                    tableContainer.scrollBy({
+                        top: 100,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Scroll position tracking and indicators
+            tableContainer.addEventListener('scroll', function () {
+                updateScrollIndicators(tableContainer);
+                updateScrollPosition(tableContainer, scrollPosition);
+            });
+
+            // Keyboard navigation
+            tableContainer.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    tableContainer.scrollBy({ left: -100, behavior: 'smooth' });
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    tableContainer.scrollBy({ left: 100, behavior: 'smooth' });
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    tableContainer.scrollBy({ top: -50, behavior: 'smooth' });
+                } else if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    tableContainer.scrollBy({ top: 50, behavior: 'smooth' });
+                }
+            });
+
+            // Make table container focusable for keyboard navigation
+            tableContainer.setAttribute('tabindex', '0');
+
+            // Touch/swipe support for mobile
+            let startX = 0;
+            let startY = 0;
+
+            tableContainer.addEventListener('touchstart', function (e) {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            });
+
+            tableContainer.addEventListener('touchmove', function (e) {
+                e.preventDefault();
+                const currentX = e.touches[0].clientX;
+                const currentY = e.touches[0].clientY;
+                const diffX = startX - currentX;
+                const diffY = startY - currentY;
+
+                if (Math.abs(diffX) > Math.abs(diffY)) {
+                    // Horizontal swipe
+                    tableContainer.scrollLeft += diffX;
+                } else {
+                    // Vertical swipe
+                    tableContainer.scrollTop += diffY;
+                }
+
+                startX = currentX;
+                startY = currentY;
+            });
+
+            // Initial scroll indicator update
+            updateScrollIndicators(tableContainer);
+            
+            // Ensure scroll indicator is hidden by default
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            if (scrollIndicator) {
+                scrollIndicator.style.opacity = '0';
+            }
+        }
+
+        function updateScrollIndicators(container) {
+            const scrollLeft = container.scrollLeft;
+            const scrollTop = container.scrollTop;
+            const maxScrollLeft = container.scrollWidth - container.clientWidth;
+            const maxScrollTop = container.scrollHeight - container.clientHeight;
+
+            // Update horizontal scroll indicators
+            if (scrollLeft > 0) {
+                container.classList.add('scroll-left');
+            } else {
+                container.classList.remove('scroll-left');
+            }
+
+            if (scrollLeft < maxScrollLeft) {
+                container.classList.add('scroll-right');
+            } else {
+                container.classList.remove('scroll-right');
+            }
+
+            // Update vertical scroll indicators
+            if (scrollTop > 0) {
+                container.classList.add('scroll-top');
+            } else {
+                container.classList.remove('scroll-top');
+            }
+
+            if (scrollTop < maxScrollTop) {
+                container.classList.add('scroll-bottom');
+            } else {
+                container.classList.remove('scroll-bottom');
+            }
+        }
+
+        function updateScrollPosition(container, positionElement) {
+            if (!positionElement) return;
+
+            const scrollLeft = container.scrollLeft;
+            const scrollTop = container.scrollTop;
+            const maxScrollLeft = container.scrollWidth - container.clientWidth;
+            const maxScrollTop = container.scrollHeight - container.clientHeight;
+
+            const horizontalPercent = maxScrollLeft > 0 ? Math.round((scrollLeft / maxScrollLeft) * 100) : 0;
+            const verticalPercent = maxScrollTop > 0 ? Math.round((scrollTop / maxScrollTop) * 100) : 0;
+
+            positionElement.textContent = `H: ${horizontalPercent}% | V: ${verticalPercent}%`;
+            
+            // Show indicator briefly when scrolling
+            positionElement.style.opacity = '0.8';
+            clearTimeout(positionElement.hideTimeout);
+            positionElement.hideTimeout = setTimeout(() => {
+                positionElement.style.opacity = '0';
+            }, 2000);
+        }
+
+        // Enhanced table scrolling with smooth animations
+        function smoothScrollToColumn(columnIndex) {
+            const tableContainer = document.getElementById('warehouseTable');
+            const table = tableContainer.querySelector('.table');
+
+            if (!table || !tableContainer) return;
+
+            const firstRow = table.querySelector('tbody tr');
+            if (!firstRow) return;
+
+            const targetCell = firstRow.children[columnIndex];
+            if (!targetCell) return;
+
+            const cellOffsetLeft = targetCell.offsetLeft;
+
+            tableContainer.scrollTo({
+                left: cellOffsetLeft - 50,
+                behavior: 'smooth'
+            });
+        }
+
+        // Auto-scroll to specific warehouse
+        function scrollToWarehouse(warehouseCode) {
+            const tableContainer = document.getElementById('warehouseTable');
+            const targetRow = tableContainer.querySelector(`tr:has(.warehouse-code:contains("${warehouseCode}"))`);
+
+            if (!targetRow) return;
+
+            const rowOffsetTop = targetRow.offsetTop;
+
+            tableContainer.scrollTo({
+                top: rowOffsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+
+</html>
